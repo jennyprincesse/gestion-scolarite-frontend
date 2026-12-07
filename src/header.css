@@ -1,0 +1,432 @@
+/* header.css - Add/modify these lines */
+.header {
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid #e2e8f0;
+  padding: 12px 25px;
+  position: relative;
+  z-index: 100;
+  /* No margin-bottom - handled by form's margin-top */
+}
+
+/* Rest of your existing header.css remains the same */
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Search Container */
+.search-container {
+  flex: 1;
+  max-width: 500px;
+  position: relative;
+}
+
+.search-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.search-bar {
+  width: 100%;
+  padding: 10px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 30px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  background-color: #f8fafc;
+  padding-right: 40px;
+}
+
+.search-bar:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  background-color: white;
+}
+
+.search-spinner {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+/* Search Results */
+.search-results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 8px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  max-height: 400px;
+  overflow-y: auto;
+  z-index: 1000;
+  border: 1px solid #e2e8f0;
+}
+
+.search-category {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.search-category:last-child {
+  border-bottom: none;
+}
+
+.search-category-title {
+  padding: 10px 16px;
+  background-color: #f8fafc;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #3b82f6;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.search-result-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.search-result-item:hover {
+  background-color: #f8fafc;
+}
+
+.result-icon {
+  font-size: 20px;
+  min-width: 32px;
+}
+
+.result-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.result-name {
+  font-weight: 600;
+  color: #1e293b;
+  font-size: 14px;
+}
+
+.result-detail {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.no-results {
+  justify-content: center;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+/* Academic Year Selector */
+.academic-year-selector {
+  position: relative;
+  flex-shrink: 0;
+  /* FIX (item #6): .header-row uses justify-content: space-between
+     across its two possible children (the search bar and this
+     selector). The search bar is hidden entirely for the Fees role, so
+     this became the ONLY flex child — and space-between places a
+     single item at the start (left), not the end. margin-left: auto
+     pins it to the right regardless of whether the search bar is
+     there or not, so Fees always sees it in the same place as
+     everyone else. */
+  margin-left: auto;
+}
+
+.year-selector-btn {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1e293b;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.year-selector-btn:hover {
+  background: #f1f5f9;
+  border-color: #3b82f6;
+}
+
+.year-selector-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Year Dropdown Menu */
+.year-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 8px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  min-width: 240px;
+  z-index: 1000;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+
+.year-dropdown-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  font-weight: 600;
+  font-size: 13px;
+  color: #1e293b;
+}
+
+.add-year-quick {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 4px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.add-year-quick:hover {
+  background: #2563eb;
+}
+
+/* Add Year Input */
+.add-year-input-container {
+  padding: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.add-year-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.add-year-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+.add-year-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.add-year-confirm {
+  flex: 1;
+  padding: 6px;
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.add-year-confirm:hover {
+  background: #218838;
+}
+
+.add-year-cancel {
+  flex: 1;
+  padding: 6px;
+  background: #6c757d;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.add-year-cancel:hover {
+  background: #5a6268;
+}
+
+/* Year List */
+.year-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.year-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 14px;
+}
+
+.year-option:hover {
+  background: #f1f5f9;
+}
+
+.year-option.active {
+  background: #eef2ff;
+  color: #2563eb;
+  font-weight: 500;
+}
+
+.year-check {
+  color: #28a745;
+  font-weight: bold;
+}
+
+.year-empty {
+  padding: 20px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.year-dropdown-footer {
+  padding: 8px 12px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  font-size: 11px;
+  color: #64748b;
+  text-align: center;
+}
+
+/* Year Message */
+/* FIX (item #1): this used to be `position: absolute` right above the
+   year button with z-index: 100 — a live-chat widget (Tawk and similar)
+   installed on the page sits on top of virtually everything with a
+   z-index far higher than that, so the message (in particular the
+   explanation of WHY a delete/rename was refused) was rendered right
+   underneath it, invisible. Now a fixed banner pinned to the very top
+   of the whole viewport, with the maximum z-index CSS allows — nothing
+   can stack above it. */
+.year-message {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(92vw, 640px);
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: normal;
+  text-align: center;
+  z-index: 2147483647;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.year-message.success {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.year-message.error {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+/* Loading Spinner */
+.loading-spinner-small {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #e2e8f0;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  margin-left: 8px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Scrollbar */
+.search-results::-webkit-scrollbar,
+.year-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.search-results::-webkit-scrollbar-track,
+.year-list::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 3px;
+}
+
+.search-results::-webkit-scrollbar-thumb,
+.year-list::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 3px;
+}
+
+.search-results::-webkit-scrollbar-thumb:hover,
+.year-list::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header {
+    padding: 12px 15px;
+  }
+  
+  .header-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .search-container {
+    max-width: 100%;
+    width: 100%;
+  }
+  
+  .academic-year-selector {
+    width: 100%;
+  }
+  
+  .year-selector-btn {
+    width: 100%;
+  }
+  
+  .year-dropdown-menu {
+    right: auto;
+    left: 0;
+    width: 100%;
+  }
+  
+  .year-message {
+    white-space: normal;
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,492 @@
+/* addnewgrade.css - TWO COLUMN LAYOUT */
+.add-grade-container {
+  padding: 0;
+  padding-bottom: 90px;   /* FIX: the app's Footer is position:fixed —
+                              it overlays the bottom of the viewport
+                              instead of pushing content up like a normal
+                              footer would. That means the LAST rows of
+                              this table (and the Save button beneath it)
+                              could sit physically behind the footer,
+                              invisible and unreachable, even though the
+                              table itself scrolls correctly. This
+                              reserves enough space so nothing ever ends
+                              up hidden underneath it. */
+  background-color: #f8fafc;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+/* Filter Section */
+.filter-section {
+  background: white;
+  padding: 20px 25px;
+  margin: 0 25px 20px 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.filter-title {
+  color: #1e3a8a;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 15px 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #3b82f6;
+}
+
+/* Mark Type Selector */
+.mark-type-selector {
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.mark-type-label {
+  font-weight: 600;
+  color: #1e3a8a;
+  font-size: 14px;
+  margin-right: 15px;
+  display: inline-block;
+}
+
+.mark-type-buttons {
+  display: inline-flex;
+  gap: 15px;
+}
+
+.mark-type-btn {
+  padding: 8px 20px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  background: white;
+  color: #475569;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mark-type-btn.active {
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: white;
+}
+
+.mark-type-btn:hover:not(.active) {
+  border-color: #3b82f6;
+  background: #f0f9ff;
+}
+
+/* TWO COLUMN FILTER CONTROLS */
+.filter-controls {
+  display: flex;
+  gap: 20px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 180px;
+}
+
+.filter-label {
+  font-weight: 600;
+  color: #1e3a8a;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.filter-select {
+  padding: 10px 15px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  background-color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.filter-select:hover:not(:disabled) {
+  border-color: #3b82f6;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.filter-select:disabled {
+  background-color: #f1f5f9;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.reset-filter-btn {
+  padding: 10px 20px;
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  min-width: 120px;
+}
+
+.reset-filter-btn:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(239, 68, 68, 0.3);
+}
+
+/* Active Filters */
+.active-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.active-filters-label {
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.filter-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #dbeafe;
+  color: #1e3a8a;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Message styling */
+.message {
+  padding: 12px 15px;
+  border-radius: 12px;
+  margin: 0 25px 20px 25px;
+  text-align: center;
+  font-weight: 500;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.message.success {
+  background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+.message.error {
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+/* Loading container */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  background: white;
+  border-radius: 12px;
+  margin: 0 25px 20px 25px;
+}
+
+.spinner {
+  border: 4px solid #e2e8f0;
+  border-top: 4px solid #3b82f6;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Students Table Container */
+.students-table-container {
+  /* FIX: stop trying to make this its own self-contained scroll box —
+     that's what kept making it feel cramped/tiny. Now it just sizes to
+     its natural content, exactly like tables on every other page in
+     the app (UnpaidDashboard, FeeOverview, etc.) — no flex tricks, no
+     artificial height ceiling. */
+  background: white;
+  margin: 0 25px 40px 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e8f0;
+  overflow: visible;
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.table-header h3 {
+  margin: 0;
+  color: #1e3a8a;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.save-all-btn {
+  padding: 8px 20px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.save-all-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.save-all-btn:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* Table Wrapper — FIX: no more max-height/vh cap. The table now shows
+   at a normal, comfortable size and the PAGE scrolls to reach the rest
+   of it (like every other list in the app), instead of being squeezed
+   into a small internal scrollbox. Only horizontal scroll is kept, for
+   narrow screens where the columns don't all fit sideways. */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.grades-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+
+.grades-table thead {
+  background: #1e3a8a;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.grades-table th {
+  padding: 14px 12px;
+  text-align: center;
+  font-weight: 600;
+  color: white;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.grades-table tbody tr {
+  border-bottom: 1px solid #e2e8f0;
+  transition: background-color 0.2s ease;
+}
+
+.grades-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.grades-table tbody tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+.grades-table tbody tr.dirty-row {
+  background-color: #fef3c7;
+}
+
+.grades-table td {
+  padding: 12px 12px;
+  color: #334155;
+  font-size: 14px;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.student-name-cell {
+  font-weight: 500;
+  color: #1e293b;
+  text-align: left;
+}
+
+.current-mark {
+  display: inline-block;
+  padding: 4px 10px;
+  background: #e2e8f0;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.mark-input {
+  width: 80px;
+  padding: 8px 10px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.mark-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.save-student-btn {
+  padding: 6px 15px;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.save-student-btn:hover:not(:disabled) {
+  background: #2563eb;
+  transform: translateY(-1px);
+}
+
+.save-student-btn:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+.no-data {
+  text-align: center;
+  padding: 40px !important;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+/* Info Message */
+.info-message {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 50px;
+  color: #64748b;
+  font-size: 16px;
+  background: white;
+  margin: 0 25px 25px 25px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+/* Scrollbar styles */
+.table-wrapper::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.table-wrapper::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 8px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 8px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .filter-section {
+    margin: 0 15px 15px 15px;
+    padding: 15px;
+  }
+  
+  .filter-controls {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .filter-group {
+    width: 100%;
+    min-width: auto;
+  }
+  
+  .reset-filter-btn {
+    width: 100%;
+  }
+  
+  .mark-type-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .mark-type-btn {
+    width: 100%;
+  }
+  
+  .students-table-container {
+    margin: 0 15px 15px 15px;
+  }
+  
+  .table-header {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .save-all-btn {
+    width: 100%;
+  }
+  
+  .mark-input {
+    width: 60px;
+  }
+}

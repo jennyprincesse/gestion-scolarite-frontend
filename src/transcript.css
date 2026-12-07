@@ -1,0 +1,1013 @@
+/* transcript.css - COMPLETE WORKING VERSION WITH PROPER PAGE BREAKS AND FOOTER SPACING */
+
+/* ============================================
+   SCREEN STYLES
+   ============================================ */
+.transcript-container {
+  background: white;
+  min-height: calc(100vh - 60px);
+  padding: 15px;
+  padding-bottom: 100px;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* STICKY PRINT BUTTON BAR - Always visible when scrolling */
+.sticky-print-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: linear-gradient(135deg, #003366 0%, #002244 100%);
+  padding: 12px 20px;
+  margin: -15px -15px 15px -15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+.sticky-print-bar h3 {
+  color: white;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.sticky-print-bar .print-buttons-group {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.sticky-print-bar .print-btn {
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sticky-print-bar .print-btn:hover {
+  background: #218838;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+.sticky-print-bar .close-btn {
+  background: #dc3545;
+}
+
+.sticky-print-bar .close-btn:hover {
+  background: #c82333;
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+.sticky-print-bar .batch-print-btn {
+  background: #17a2b8;
+}
+
+.sticky-print-bar .batch-print-btn:hover {
+  background: #138496;
+}
+
+.print-btn-area {
+  display: none;
+}
+
+.print-btn {
+  background: #003366;
+  color: white;
+  border: none;
+  padding: 6px 18px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.print-btn:hover {
+  background: #002244;
+  transform: translateY(-1px);
+}
+
+/* Header */
+.bilingual-header {
+  text-align: center;
+  margin-bottom: 12px;
+  border-bottom: 2px solid #003366;
+  padding-bottom: 10px;
+}
+
+.header-three-column {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.header-left, .header-right {
+  flex: 1;
+  text-align: center;
+}
+
+.header-center {
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.center-logo {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+}
+
+.red-text-under-logo {
+  font-size: 8px;
+  font-weight: bold;
+  color: #cc0000;
+  margin-top: 4px;
+}
+
+.french-text, .english-text {
+  font-size: 8px;
+  font-weight: bold;
+  margin: 2px 0;
+  line-height: 1.2;
+}
+
+.asterisks {
+  font-size: 6px;
+  margin: 1px 0;
+  color: #666;
+}
+
+.transcript-title-bilingual {
+  font-size: 12px;
+  font-weight: bold;
+  background: #003366;
+  color: white;
+  padding: 5px;
+  margin: 10px 0 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Student Info */
+.student-info-two-columns {
+  background: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  padding: 10px 15px;
+  margin: 10px 0;
+  border-radius: 6px;
+}
+
+.info-columns-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.info-column-left, .info-column-right {
+  flex: 1;
+  min-width: 240px;
+}
+
+.info-field {
+  margin-bottom: 6px;
+  font-size: 11px;
+  line-height: 1.3;
+  /* FIX (items #3/#8): each line is a real row — label, then value beside
+     it. Value can never drop underneath the label, however long it is. */
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+}
+
+.info-label {
+  font-weight: 700;
+  color: #003366;
+  display: inline-block;
+  min-width: 170px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  margin-right: 8px;
+}
+
+.info-value {
+  color: #333;
+  font-weight: 500;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Table wrapper */
+.table-wrapper-scroll {
+  overflow-x: auto;
+  border: 1px solid #ddd;
+  background: white;
+  margin: 0;
+  border-radius: 0;
+}
+
+/* Main Table */
+.transcript-table-bilingual {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10px;
+  min-width: 750px;
+}
+
+/* FIX (item #1): td borders were a very light #e0e0e0 — easy to lose
+   entirely once printed (print often renders thin light-gray lines even
+   fainter than on screen), which is why some column separators looked
+   missing. Darkened to #999 and made border-collapse genuinely solid on
+   every side. .course-title-cell forced left-alignment, overriding the
+   "center everything" rule below it for that one column — removed so
+   every column, including the course title, is centered like the rest. */
+.transcript-table-bilingual th {
+  border: 1px solid #000;
+  padding: 6px 4px;
+  background: #2c6e9e;
+  color: white;
+  text-align: center;
+  font-weight: 700;
+  font-size: 10px;
+}
+
+.transcript-table-bilingual td {
+  border: 1px solid #999;
+  padding: 4px 3px;
+  text-align: center;
+  color: #333;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.course-title-cell {
+  font-weight: 500;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+/* Semester Title Rows */
+.semester-title-row td {
+  background: #f0f7ff !important;
+  border: 1px solid #003366;
+}
+
+.semester-title-cell {
+  background: #f0f7ff !important;
+  font-weight: 800;
+  text-align: center;
+  padding: 6px;
+  font-size: 12px;
+  color: #003366 !important;
+}
+
+/* Average Rows */
+.average-row td {
+  background: #f5f5f5;
+  border-top: 2px solid #003366;
+  border-bottom: 1px solid #ddd;
+  font-weight: 700;
+  padding: 6px 4px;
+  font-size: 10px;
+}
+
+/* Summary Section */
+.summary-outside {
+  margin: 10px 0;
+  padding: 8px 15px;
+  background: #f8fafc;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+}
+
+.summary-line {
+  font-size: 11px;
+  margin: 5px 0;
+  color: #333;
+  font-weight: 600;
+}
+
+.summary-value-blue {
+  color: #003366;
+  font-weight: 800;
+  margin-left: 10px;
+}
+
+/* ============================================
+   FOOTER BOX - LIGHT GRAY BACKGROUND
+   ============================================ */
+.footer-box {
+  background: #f5f5f5;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 12px 15px;
+  margin: 15px 0 10px 0;
+}
+
+/* FIX (item #1): max-width: 500px + auto margins centered this in a
+   box much narrower than the actual grades table, so lining its two
+   labels up with specific table columns (done inline, in transcript.js)
+   was impossible — the percentages had nothing to do with the table's
+   real width. Now spans the full width, same as the table, so the
+   inline grid-template-columns there lines up with it exactly. */
+ .footer-line {
+  width: 100%;
+  margin: 0 0 10px 0;
+  padding-bottom: 8px;
+}
+
+ .footer-left {
+  font-size: 11px;
+  font-weight: 700;
+  color: #003366;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+ .footer-right {
+  font-size: 11px;
+  font-weight: 700;
+  color: #003366;
+  text-transform: uppercase;
+  text-align: right;
+}
+
+/* Institute Info inside the box */
+.footer-box .institute-info {
+  text-align: center;
+  margin: 0;
+  padding: 5px 0 0 0;
+  border-top: none;
+  border-bottom: none;
+}
+
+.footer-box .institute-info p {
+  margin: 3px 0;
+  font-size: 10px;
+  color: #333;
+  font-weight: 500;
+}
+
+/* NB Info - WITH SPACE AFTER LAST PARAGRAPH */
+.nb-info {
+  text-align: center;
+  margin: 10px 0 0 0;
+  padding-bottom: 0;
+}
+
+.nb-info p {
+  margin: 4px 0;
+  font-size: 8px;
+  color: #555;
+  line-height: 1.4;
+  font-style: italic;
+}
+
+/* Add space after the last paragraph */
+.nb-info p:last-child {
+  margin-bottom: 40px;
+  padding-bottom: 20px;
+}
+
+.issue-date {
+  margin-top: 8px;
+  font-size: 8px;
+  color: #003366;
+  font-weight: 700;
+  text-align: center;
+  border-top: 1px dashed #ccc;
+  padding-top: 8px;
+}
+
+/* Transcript Paper - WITH BOTTOM SPACE */
+.transcript-paper {
+  padding-bottom: 30px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+/* NEW: MINESUP watermark, faint and diagonal, visible through colored
+   sections too (not just white background) — a real element (not a
+   ::before pseudo-element) since some print/PDF pipelines, especially
+   in popup windows, don't reliably render generated pseudo-content.
+   Sits ON TOP with a multiply blend rather than behind the content:
+   sitting behind made it invisible under any opaque colored header or
+   section background. */
+.watermark-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-35deg);
+  font-size: 120px;
+  font-weight: 900;
+  color: rgba(30, 58, 138, 0.16);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 999;
+  mix-blend-mode: multiply;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+  color-adjust: exact !important;
+}
+
+.transcript-paper > *:not(.watermark-text) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Loading */
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #003366;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 40px auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.no-data {
+  text-align: center;
+  padding: 25px;
+  color: #999;
+  font-style: italic;
+  font-size: 12px;
+}
+
+.error-message {
+  text-align: center;
+  padding: 25px;
+  background: white;
+  border-radius: 8px;
+}
+
+.error-message p {
+  color: #dc3545;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.error-message button {
+  padding: 6px 15px;
+  background: #003366;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+/* FIX (item #2 — root cause of batch print "just looking at me" AND of
+   the on-screen batch view never matching single view): this container
+   holds every selected student's transcript, rendered by the exact
+   same function as the single view. But it was set to `display: none`
+   on screen — completely invisible until the moment of actually
+   printing — so the whole batch page looked empty/broken before that,
+   and its layout could never be visually compared against (or matched
+   to) the single view because nobody could ever actually see it on
+   screen. Visible on screen now, exactly like the single transcript. */
+.batch-print-container {
+  display: block;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .sticky-print-bar {
+    flex-direction: column;
+    text-align: center;
+    padding: 10px 15px;
+  }
+  
+  .sticky-print-bar .print-buttons-group {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .header-three-column {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .info-columns-container {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .info-field {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .info-label {
+    min-width: auto;
+    margin-bottom: 3px;
+  }
+  
+  .footer-box .footer-line {
+    width: 100%;
+  }
+  
+  .footer-box .footer-left, .footer-box .footer-right {
+    font-size: 9px;
+  }
+  
+  .footer-box .institute-info p {
+    font-size: 8px;
+  }
+  
+  .nb-info p {
+    font-size: 7px;
+  }
+  
+  .summary-line {
+    font-size: 9px;
+  }
+  
+  .transcript-table-bilingual td {
+    font-size: 8px;
+    padding: 4px 2px;
+  }
+  
+  .transcript-table-bilingual th {
+    font-size: 9px;
+    padding: 5px 2px;
+  }
+  
+  .transcript-paper {
+    padding-bottom: 30px;
+  }
+
+  .watermark-text {
+    font-size: 100px;
+    color: rgba(30, 58, 138, 0.20) !important;
+  }
+  
+  .nb-info {
+    margin-bottom: 0;
+  }
+  
+  .nb-info p:last-child {
+    margin-bottom: 30px;
+  }
+}
+
+/* ============================================
+   PRINT STYLES - FIXED FOR BATCH PRINTING
+   ============================================ */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Hide all UI elements when printing */
+  .sidebar,
+  .app-sidebar,
+  .left-sidebar,
+  .header,
+  .app-header,
+  .top-header,
+  .navbar,
+  .nav-bar,
+  nav,
+  footer,
+  .sticky-print-bar,
+  .print-btn-area,
+  .print-btn,
+  .close-btn,
+  .batch-print-btn,
+  .semester-selector {
+    display: none !important;
+  }
+
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  /* FIX (item #2): 8mm page margin + the paper's own 8mm left/right
+     padding below doubled up to 16mm unused on each side, and the 20mm
+     bottom padding often pushed the last course(s) onto a second page
+     by themselves. Tightened both so the table actually uses the full
+     sheet width and more courses fit on one page. */
+  @page {
+    size: A4 portrait;
+    margin: 6mm;
+  }
+
+  .main-content,
+  .content-area,
+  .content-wrapper,
+  .page-wrapper,
+  .app-body,
+  .layout-content,
+  .page-content,
+  .app-container {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    float: none !important;
+    position: static !important;
+    transform: none !important;
+  }
+
+  .transcript-container {
+    background: white !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: auto !important;
+    overflow: visible !important;
+    width: 100% !important;
+  }
+
+  /* IMPORTANT: Make batch container visible during print */
+  .batch-print-container {
+    display: block !important;
+  }
+  
+  /* CRITICAL: Each transcript on a SEPARATE page */
+  .batch-print-container .transcript-paper {
+    page-break-after: always !important;
+    page-break-before: avoid !important;
+    break-after: page !important;
+    margin-bottom: 0 !important;
+    margin-top: 0 !important;
+    padding: 3mm 4mm 6mm 4mm !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: white !important;
+  }
+  
+  /* Last transcript - NO page break after */
+  .batch-print-container .transcript-paper:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  /* Single transcript mode (not batch) */
+  .transcript-container > .transcript-paper:only-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+    padding: 3mm 4mm 6mm 4mm !important;
+  }
+
+  /* Header styles for print */
+  .bilingual-header {
+    /* FIX (item #11 — space between heading and data): 4pt was too
+       tight, crowding the data right up against the heading/logo.
+       Matches the spacing now used for batch print (see
+       generateTranscriptHTML in transcript.js) so single and batch
+       print look the same here. */
+    margin-bottom: 16pt !important;
+    padding-bottom: 8pt !important;
+    border-bottom: 2px solid #003366 !important;
+    text-align: center !important;
+  }
+
+  .header-three-column {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    gap: 4pt !important;
+    width: 100% !important;
+  }
+
+  .header-left {
+    flex: 1.2 !important;
+    text-align: center !important;
+  }
+
+  .header-center {
+    flex: 0 0 auto !important;
+    text-align: center !important;
+  }
+
+  .header-right {
+    flex: 1.2 !important;
+    text-align: center !important;
+  }
+
+  .center-logo {
+    width: 42pt !important;
+    height: 42pt !important;
+    object-fit: contain !important;
+  }
+
+  .french-text,
+  .english-text {
+    font-size: 7pt !important;
+    margin: 1pt 0 !important;
+    line-height: 1.15 !important;
+    text-align: center !important;
+  }
+
+  .asterisks {
+    font-size: 5pt !important;
+    margin: 0 !important;
+    text-align: center !important;
+  }
+
+  .red-text-under-logo {
+    font-size: 6pt !important;
+    margin-top: 2pt !important;
+    font-weight: 700 !important;
+  }
+
+  .transcript-title-bilingual {
+    font-size: 10pt !important;
+    padding: 3pt !important;
+    margin-top: 4pt !important;
+    background: #003366 !important;
+    color: white !important;
+    letter-spacing: 0.5px !important;
+  }
+
+  /* Student info for print */
+  .student-info-two-columns {
+    background: #f9f9f9 !important;
+    border: 1px solid #e0e0e0 !important;
+    padding: 5pt 7pt !important;
+    margin: 4pt 0 !important;
+    border-radius: 0 !important;
+  }
+
+  .info-columns-container {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    gap: 10pt !important;
+    width: 100% !important;
+  }
+
+  .info-column-left,
+  .info-column-right {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+
+  /* FIX (items #3/#4): root cause of "Pre-registration Code: label on one
+     line, code below". A printed A4 page is only ~718px wide, so the
+     `@media (max-width: 768px)` block of this file ALSO applies when
+     printing, and it sets `.info-field { flex-direction: column }`. The
+     other fields were forced to display:block (so they ignored it), but the
+     pre-registration line has to be display:flex to show at print time —
+     so it inherited `column`: label above, code below. Every field is now
+     an explicit no-wrap ROW with the same gap, so all of them (and single
+     print vs batch print) look identical. */
+  .info-field {
+    font-size: 8pt !important;
+    margin-bottom: 2pt !important;
+    line-height: 1.25 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: baseline !important;
+    gap: 6pt !important;
+  }
+
+  .info-label {
+    font-weight: 700 !important;
+    color: #003366 !important;
+    display: inline !important;
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;          /* spacing comes from the row's gap */
+    white-space: nowrap !important;
+  }
+
+  .info-value {
+    color: #333 !important;
+    font-weight: 500 !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  /* Table for print */
+  .table-wrapper-scroll {
+    overflow: visible !important;
+    border: none !important;
+    width: 100% !important;
+    display: block !important;
+  }
+
+  /* FIX: known Chrome print bug — a table with border-collapse:collapse
+     plus a colored th background can print with the background painted
+     OVER the shared border between header cells, making the vertical
+     lines between Code/Intitulé/Crédit/Note/Session disappear even
+     though they are correctly defined and show fine on screen. Switching
+     to border-collapse:separate with zero spacing keeps every cell's own
+     border fully intact (each th/td now draws all four of its own
+     sides instead of sharing one line with its neighbor), which this
+     bug does not affect, while looking visually identical to a
+     collapsed table since border-spacing is 0. */
+  .transcript-table-bilingual {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    font-size: 6.5pt !important;
+  }
+
+  /* Table column widths */
+  .transcript-table-bilingual th:nth-child(1),
+  .transcript-table-bilingual td:nth-child(1) { width: 10% !important; }
+  
+  .transcript-table-bilingual th:nth-child(2),
+  .transcript-table-bilingual td:nth-child(2) { width: 30% !important; }
+  
+  .transcript-table-bilingual th:nth-child(3),
+  .transcript-table-bilingual td:nth-child(3) { width: 10% !important; }
+  
+  .transcript-table-bilingual th:nth-child(4),
+  .transcript-table-bilingual td:nth-child(4) { width: 8% !important; }
+  
+  .transcript-table-bilingual th:nth-child(5),
+  .transcript-table-bilingual td:nth-child(5) { width: 12% !important; }
+  
+  .transcript-table-bilingual th:nth-child(6),
+  .transcript-table-bilingual td:nth-child(6) { width: 8% !important; }
+  
+  .transcript-table-bilingual th:nth-child(7),
+  .transcript-table-bilingual td:nth-child(7) { width: 22% !important; }
+
+  .transcript-table-bilingual th {
+    font-size: 6.5pt !important;
+    padding: 2pt 1.5pt !important;
+    background: #2c6e9e !important;
+    color: white !important;
+    border-top: 1px solid #000 !important;
+    border-bottom: 1px solid #000 !important;
+    border-left: 1px solid #000 !important;
+    text-align: center !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .transcript-table-bilingual th:last-child {
+    border-right: 1px solid #000 !important;
+  }
+
+  .transcript-table-bilingual td {
+    font-size: 6pt !important;
+    padding: 1.5pt 1.5pt !important;
+    line-height: 1.15 !important;
+    border-top: 1px solid #888 !important;
+    border-bottom: 1px solid #888 !important;
+    border-left: 1px solid #888 !important;
+    color: #333 !important;
+    text-align: center !important;
+    word-break: break-word !important;
+  }
+  .transcript-table-bilingual td:last-child {
+    border-right: 1px solid #888 !important;
+  }
+
+  .course-title-cell {
+    text-align: center !important;
+  }
+
+  .semester-title-row td {
+    background: #f0f7ff !important;
+    border: 1px solid #003366 !important;
+  }
+
+  .semester-title-cell {
+    font-size: 7.5pt !important;
+    padding: 2pt !important;
+    background: #f0f7ff !important;
+    color: #003366 !important;
+    font-weight: 800 !important;
+    text-align: center !important;
+  }
+
+  .average-row td {
+    background: #f5f5f5 !important;
+    border-top: 2px solid #003366 !important;
+    font-weight: 700 !important;
+    font-size: 6.5pt !important;
+    padding: 1.5pt 1.5pt !important;
+  }
+
+  /* Summary section for print */
+  .summary-outside {
+    margin: 4pt 0 !important;
+    padding: 4pt 6pt !important;
+    background: #f8fafc !important;
+    border: 1px solid #e0e0e0 !important;
+    border-radius: 0 !important;
+  }
+
+  .summary-line {
+    font-size: 8pt !important;
+    margin: 2pt 0 !important;
+    font-weight: 600 !important;
+    color: #333 !important;
+  }
+
+  .summary-value-blue {
+    color: #003366 !important;
+    font-weight: 800 !important;
+  }
+
+  /* Footer box for print */
+  .footer-box {
+    background: #f5f5f5 !important;
+    border: 1px solid #ccc !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .footer-box .footer-line {
+    margin: 0 0 8pt 0 !important;
+    padding-bottom: 6pt !important;
+    width: 100% !important;
+  }
+
+  .footer-box .footer-left, .footer-box .footer-right {
+    font-size: 8pt !important;
+  }
+
+  .footer-box .institute-info p {
+    margin: 2pt 0 !important;
+    font-size: 7pt !important;
+  }
+
+  .nb-info {
+    text-align: center !important;
+    margin: 5pt 0 10pt 0 !important;
+    padding-bottom: 5pt !important;
+  }
+
+  .nb-info p {
+    margin: 3pt 0 !important;
+    font-size: 7pt !important;
+    color: #555 !important;
+    line-height: 1.3 !important;
+    font-style: italic !important;
+  }
+
+  /* Space after last paragraph when printing */
+  .nb-info p:last-child {
+    margin-bottom: 20pt !important;
+    padding-bottom: 10pt !important;
+  }
+
+  /* Prevent page breaks inside elements */
+  .course-row,
+  .semester-title-row,
+  .average-row,
+  .summary-outside,
+  .student-info-two-columns,
+  .bilingual-header,
+  .footer-box,
+  .nb-info {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Table header repeats on each page */
+  thead {
+    display: table-header-group !important;
+  }
+
+  tfoot {
+    display: table-footer-group !important;
+  }
+}

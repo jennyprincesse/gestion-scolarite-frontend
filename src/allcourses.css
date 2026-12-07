@@ -1,0 +1,476 @@
+/* allcourses.css - FIXED: fits available space, buttons visible, colors varied */
+.all-courses-container {
+  padding: 0;
+  background-color: #f8fafc;
+  height: 100%;    /* FIX: was min-height: calc(100vh - 60px) — hardcoded
+                       guess; .page-content (App.css) is now correctly
+                       bounded, so this just fills it exactly */
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;   /* the outer shell doesn't scroll; .table-container below does */
+}
+
+.courses-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 25px;
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.courses-header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Back arrow (item #6) — one step back through browser history.
+   Unique class name (not shared with any other module's CSS) so it
+   can never collide with a same-named rule loaded from a different
+   page's stylesheet. */
+.courses-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #0f766e;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+
+.courses-back-btn:hover { background: #0d9488; }
+
+/* Back arrow for Grades pages (item #1) — unique class, same pattern
+   as courses-back-btn/students-back-btn, to avoid any cross-file CSS
+   collision since these grade files also import this shared stylesheet. */
+.grades-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #7c3aed;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+
+.grades-back-btn:hover { background: #6d28d9; }
+
+/* Back arrow for Teachers pages (item #1) — unique class to avoid
+   cross-file CSS collisions. */
+.teachers-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ea580c;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+
+.teachers-back-btn:hover { background: #c2410c; }
+
+.courses-header h2 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.header-count {
+  background: #0f766e;
+  padding: 8px 18px;
+  border-radius: 30px;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.header-count strong {
+  font-size: 16px;
+  margin-right: 5px;
+}
+
+/* Filter Section */
+.filter-section {
+  padding: 15px 25px;
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.filter-controls {
+  display: flex;
+  gap: 20px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  /* FIX (item #0.1): filters now sit on the right, matching the
+     student pages' layout, instead of hugging the left edge. */
+  justify-content: flex-end;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filter-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.filter-select {
+  padding: 8px 12px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  min-width: 200px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #1e293b;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: #0f766e;
+  box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.1);
+}
+
+.filter-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.reset-filter-btn {
+  padding: 8px 20px;
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s;
+  height: 38px;
+}
+
+.reset-filter-btn:hover {
+  background: #dc2626;
+}
+
+/* Active Filters */
+.active-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.active-filters-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.filter-badge {
+  background: #f0fdf4;
+  color: #166534;
+  border: 1px solid #86efac;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.remove-filter {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #166534;
+  font-size: 14px;
+  padding: 0;
+  line-height: 1;
+}
+
+/* Table Container */
+.table-container {
+  flex: 1;
+  overflow: auto;
+  background: white;
+  margin: 15px 25px 25px 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  border: 1px solid #e2e8f0;
+}
+
+/* NEW (item #3 fix): same look as .table-container, for a page (Grade
+   Completion Check) that needs several of these stacked in a row —
+   .table-container's `flex: 1` is meant for exactly ONE such box per
+   page and silently clips any extra ones when there is more than one,
+   inside .all-courses-container's `overflow: hidden`. No flex/overflow
+   here; the page itself provides one shared scroll area instead, so
+   every box, however many there are, just flows normally and stays
+   fully visible. */
+.course-completion-table {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  border: 1px solid #e2e8f0;
+  overflow-x: auto;
+}
+
+.table-wrapper {
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 0;   /* FIX: was 900px, forcing horizontal scroll on any
+                     screen narrower than that even though the table
+                     doesn't need to be that wide — removed so it shrinks
+                     naturally to fit the page, like the student table. */
+  table-layout: auto;
+}
+
+thead {
+  background: #1e293b;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+th {
+  padding: 9px 8px;   /* was 14px 12px — more compact, professional */
+  text-align: center;
+  font-weight: 600;
+  color: white;
+  font-size: 10.5px;   /* was 12px */
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+tbody tr {
+  border-bottom: 1px solid #e2e8f0;
+  transition: background-color 0.2s;
+}
+
+tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+td {
+  padding: 7px 8px;   /* was 11px 12px */
+  color: #334155;
+  font-size: 12px;   /* was 13px */
+}
+
+/* Badges */
+.level-badge {
+  background: #fef3c7;
+  color: #92400e;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.speciality-badge {
+  background: #dcfce7;
+  color: #166534;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.course-name-cell {
+  font-weight: 500;
+  color: #1e293b;
+  text-align: left;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* Action Buttons */
+.view-btn {
+  background: #0f766e;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  transition: all 0.2s;
+  margin: 2px;
+}
+
+.view-btn:hover {
+  background: #0d9488;
+  transform: translateY(-1px);
+}
+
+.update-btn {
+  background: #d97706;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  transition: all 0.2s;
+  margin: 2px;
+}
+
+.update-btn:hover {
+  background: #b45309;
+  transform: translateY(-1px);
+}
+
+.delete-btn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  transition: all 0.2s;
+  margin: 2px;
+}
+
+.delete-btn:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
+}
+
+.assign-btn {
+  background: #7c3aed;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  transition: all 0.2s;
+  margin: 2px;
+}
+
+.assign-btn:hover {
+  background: #6d28d9;
+  transform: translateY(-1px);
+}
+
+/* Loading / Error / Empty */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  background: white;
+  border-radius: 12px;
+  margin: 25px;
+}
+
+.spinner {
+  border: 4px solid #e2e8f0;
+  border-top: 4px solid #0f766e;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.error-container {
+  background: #fef2f2;
+  color: #991b1b;
+  padding: 20px;
+  border-radius: 12px;
+  margin: 25px;
+  border-left: 4px solid #ef4444;
+}
+
+.no-data {
+  text-align: center;
+  padding: 50px !important;
+  color: #94a3b8;
+  font-style: italic;
+  font-size: 15px;
+}
+
+.no-selection-message {
+  text-align: center;
+  padding: 60px 20px;
+  color: #64748b;
+  font-size: 16px;
+  background: white;
+  margin: 25px;
+  border-radius: 12px;
+  border: 2px dashed #e2e8f0;
+}
+
+.more-courses-badge {
+  display: inline-block;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  margin-left: 8px;
+}
+
+/* Scrollbar */
+.table-wrapper::-webkit-scrollbar { width: 6px; height: 6px; }
+.table-wrapper::-webkit-scrollbar-track { background: #f1f5f9; }
+.table-wrapper::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }

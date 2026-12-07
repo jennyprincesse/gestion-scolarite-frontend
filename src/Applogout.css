@@ -1,0 +1,160 @@
+.reset-container {
+  padding: 0;
+  height: 100%;
+  overflow-y: auto;
+  background: #bfdbfe;
+}
+
+.reset-card {
+  width: 100%;
+  margin: 0;
+  background: #bfdbfe;
+  border-radius: 0;
+  box-shadow: none;
+  min-height: 100%;
+}
+
+form {
+  padding: 30px;
+  max-width: 500px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 12px;
+}
+
+form h2 {
+  background: #2563eb;
+  color: white;
+  margin: -30px -30px 20px -30px;
+  padding: 20px;
+  text-align: center;
+  font-size: 20px;
+  border-radius: 12px 12px 0 0;
+}
+
+.input-group {
+  margin-bottom: 18px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: white;
+  font-size: 13px;
+  background: #2563eb;
+  padding: 4px 10px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 70px;
+}
+
+.show-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #2563eb;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+small {
+  display: block;
+  margin-top: 5px;
+  color: #666;
+  font-size: 11px;
+}
+
+.alert {
+  margin: 0 0 20px 0;
+  padding: 10px;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.alert.success {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.alert.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.buttons button {
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+
+.cancel {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.cancel:hover {
+  background: #d1d5db;
+}
+
+.submit {
+  background: #2563eb;
+  color: white;
+}
+
+.submit:hover {
+  background: #1d4ed8;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.reset-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.reset-container::-webkit-scrollbar-track {
+  background: #e5e7eb;
+}
+
+.reset-container::-webkit-scrollbar-thumb {
+  background: #2563eb;
+  border-radius: 3px;
+}

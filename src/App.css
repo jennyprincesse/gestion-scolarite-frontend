@@ -1,0 +1,188 @@
+/* App.css — FIXED: forms fit the available space (no page scroll needed) */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/*
+  FIX (root cause of the "form always scrolls" bug):
+  This was `min-height: 100vh`, which lets .main-content grow taller than
+  the viewport whenever its content (Header + page-content + Footer) is a
+  bit long. Once that happens, .page-content no longer has a real boundary,
+  the Footer gets pushed below the visible area, and the WHOLE PAGE scrolls
+  instead of just the content area. Using `height: 100vh` instead locks
+  .main-content to exactly the viewport height, which is required for
+  .page-content's `flex: 1` below to actually mean something.
+*/
+.main-content {
+  flex: 1;
+  margin-left: 250px;
+  background-color: #f8f9fa;
+  height: 100vh;              /* was: min-height: 100vh */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;           /* prevents any accidental outer scrollbar */
+}
+
+/*
+  .page-content now sits EXACTLY between Header and Footer.
+  `min-height: 0` is required here: without it, a flex child refuses to
+  shrink below its content's natural height, which silently defeats
+  `flex: 1` in a column layout — this is the classic reason "flex:1" alone
+  didn't work before.
+  `overflow-y: auto` is kept only as a safety net for exceptional cases
+  (e.g. someone's browser window is unusually short); with the .form-page/
+  .form-card sizing rules below, forms are designed to fit without needing
+  it in normal use.
+*/
+.page-content {
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+footer {
+  flex-shrink: 0;
+  background-color: #f8f9fa;
+  padding: 10px 20px;
+  text-align: center;
+  border-top: 1px solid #dee2e6;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   OPTIONAL SCAFFOLD FOR *NEW* FORM PAGES
+   The existing forms (Add Student, Add Teacher, Add Course, ...) already
+   have their own CSS (addnewstudent.css, addnewteacher.css,
+   addnewcourse.css) using their own class names (.registration,
+   .registration form, .form-grid, etc.) — those files have been fixed
+   directly, with no JSX changes needed. This scaffold below is just a
+   ready-made starting point in case you build a brand-new form page later
+   and want the same "fits without scroll" behavior out of the box —
+   optional, not currently used by any existing component.
+
+   <div className="form-page">
+     <div className="form-card">
+       <div className="form-header">Titre du formulaire</div>
+       <div className="form-body">
+         <div className="generic-form-grid"> ... </div>
+       </div>
+     </div>
+   </div>
+   ══════════════════════════════════════════════════════════════════ */
+
+/* Centers the form card in the space between Header and Footer, and
+   never lets it exceed that space. */
+.form-page {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(6px, 1.5vh, 20px) clamp(12px, 2vw, 30px);
+  overflow: hidden;
+}
+
+.form-card {
+  width: 100%;
+  max-width: 960px;
+  max-height: 100%;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* the card itself never scrolls; its body might, as a last resort */
+}
+
+/* FIX (problem #2): readable blue header — medium/vivid blue with bold
+   white text, instead of a pale blue that white text can't read against. */
+.form-header {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  padding: clamp(10px, 1.6vh, 18px) clamp(16px, 2vw, 28px);
+  font-size: clamp(15px, 1.8vh, 20px);
+  flex-shrink: 0;
+}
+
+.form-body {
+  flex: 1;
+  min-height: 0;
+  padding: clamp(10px, 1.8vh, 24px) clamp(16px, 2vw, 28px);
+  overflow-y: auto; /* safety net only — sizing below aims to avoid needing it */
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.4vh, 16px);
+}
+
+/* Fields automatically flow into as many columns as fit — a form with
+   many fields spreads sideways instead of growing tall enough to need a
+   scrollbar. Named "generic-form-grid" (not "form-grid") specifically to
+   avoid colliding with the .form-grid class already used by
+   addnewstudent.css / addnewteacher.css / addnewcourse.css. */
+.generic-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: clamp(8px, 1.2vh, 16px) clamp(12px, 1.5vw, 20px);
+}
+
+.generic-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.generic-form-field label {
+  font-size: clamp(11px, 1.15vh, 13px);
+  font-weight: 600;
+  color: #475569;
+}
+
+.generic-form-field input,
+.generic-form-field select,
+.generic-form-field textarea {
+  padding: clamp(6px, 1vh, 10px) clamp(8px, 1vw, 12px);
+  font-size: clamp(12px, 1.3vh, 14px);
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  width: 100%;
+}
+
+.generic-form-field input:focus,
+.generic-form-field select:focus,
+.generic-form-field textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.form-actions {
+  flex-shrink: 0;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  padding-top: clamp(6px, 1vh, 12px);
+}
+
+.form-actions button {
+  padding: clamp(7px, 1.1vh, 11px) clamp(16px, 1.8vw, 22px);
+  font-size: clamp(12px, 1.3vh, 14px);
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}

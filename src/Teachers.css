@@ -1,0 +1,166 @@
+.teachers {
+  padding: 35px;
+}
+
+.teachers-title {
+  color: #333;
+  margin-bottom: 20px;
+  margin-top: 1px;
+  font-size: 28px;
+}
+
+.teachers-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 10px; 
+  margin-bottom: 30px;
+}
+
+.teachers-card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 5px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+height: 198px;
+}
+
+.teachers-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Card color variants */
+.card-all {
+  border-top: 5px solid #2ecc71; /* Green */
+}
+
+.card-level {
+  border-top: 5px solid #3498db; /* Blue */
+}
+
+.card-speciality {
+  border-top: 5px solid #9b59b6; /* Purple */
+}
+
+.card-add {
+  border-top: 5px solid #f39c12; /* Orange */
+}
+
+/* Icon styling */
+.card-icon {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.card-all .card-icon {
+  color: #2ecc71;
+}
+
+.card-level .card-icon {
+  color: #3498db;
+}
+
+.card-speciality .card-icon {
+  color: #9b59b6;
+}
+
+.card-add .card-icon {
+  color: #f39c12;
+}
+
+/* Title styling */
+.card-title {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
+
+/* Value styling */
+.card-value {
+  font-size: 42px;
+  font-weight: bold;
+  margin-bottom: 5px;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-all .card-value {
+  color: #2ecc71;
+}
+
+.card-level .card-value {
+  color: #3498db;
+}
+
+.card-speciality .card-value {
+  color: #9b59b6;
+}
+
+.card-add .card-value {
+  color: #f39c12;
+  font-size: 36px;
+}
+
+/* Description styling */
+.card-description {
+  color: #60a5fa;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .teachers-cards {
+    grid-template-columns: 1fr; 
+  }
+  
+  .teachers-card {
+    height: auto;
+    min-height: 200px;
+    padding: 20px;
+  }
+} 
+  
+/* Loading spinner */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  background: white;
+  border-radius: 12px;
+  margin: 20px;
+}
+
+.spinner {
+  border: 4px solid #e2e8f0;
+  border-top: 4px solid #3b82f6;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+/* Reset card-title — no dark background box */
+.card-title {
+  background: none !important;
+  padding: 4px 0 !important;
+  border-radius: 0 !important;
+  color: #1e293b !important;
+}
+.card-description { color: #60a5fa !important; }

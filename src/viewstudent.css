@@ -1,0 +1,157 @@
+.view-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  min-height: 0;
+  padding: 20px;
+  background-color: #f5f5f5;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* FIX (item #4): matches the same pattern already used on the Add/
+   Update Student forms — max-height:100% + overflow-y:auto as a safety
+   net only, using the browser's own default scrollbar. The earlier
+   version had a shorter fixed inner box with a custom-colored
+   scrollbar, which visibly looked like "a second scrollbar" sitting
+   right next to the browser's real one — that's what's being removed
+   here. */
+.view-card {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+  max-width: 820px;
+  width: 100%;
+  max-height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.view-card h2 {
+  color: #003366;
+  margin: 0;
+  text-align: center;
+  font-size: 26px;
+  padding: 20px 40px 15px;
+  border-bottom: 2px solid #003366;
+  flex-shrink: 0;
+}
+
+.details-scrollable {
+  padding: 20px 30px;
+}
+
+.detail-row {
+  display: flex;
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid #003366;
+}
+
+.detail-label {
+  flex: 0 0 170px;
+  font-weight: 600;
+  color: #003366;
+}
+
+.detail-value {
+  flex: 1;
+  color: #333;
+  word-break: break-word;
+}
+
+/* FIX (item #4): the button row — with Edit Student — now always sits
+   directly below the information as a fixed footer bar of the card, so
+   it never floats far away or overlaps content regardless of how many
+   fields are shown. */
+.button-group {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: #fafafa;
+  padding: 16px 30px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.back-btn, .edit-btn {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex: 1;
+  max-width: 220px;
+}
+
+.back-btn {
+  background-color: #6c757d;
+  color: white;
+}
+
+.back-btn:hover {
+  background-color: #5a6268;
+  transform: translateY(-2px);
+}
+
+.edit-btn {
+  background-color: #28a745;
+  color: white;
+}
+
+.edit-btn:hover {
+  background-color: #218838;
+  transform: translateY(-2px);
+}
+
+.error-message {
+  text-align: center;
+  padding: 40px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+}
+
+.error-message h2 {
+  color: #dc3545;
+  margin-bottom: 20px;
+}
+
+.error-message button {
+  padding: 10px 20px;
+  background-color: #003366;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .view-card {
+    max-height: calc(100vh - 100px);
+  }
+
+  .detail-row {
+    flex-direction: column;
+  }
+
+  .detail-label {
+    margin-bottom: 5px;
+  }
+
+  .button-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .back-btn, .edit-btn {
+    max-width: 100%;
+  }
+}

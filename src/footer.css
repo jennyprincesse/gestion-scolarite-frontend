@@ -1,0 +1,45 @@
+/* footer.css - FIXED FOOTER */
+/*
+  FIX (root cause enabling the "forms need padding-bottom: 70-80px" hacks
+  seen across addnewstudent.css / addnewteacher.css / addnewcourse.css):
+  `position: fixed` takes the footer OUT of the normal page flow entirely.
+  That means .main-content's flex column (Header + page-content + Footer)
+  never actually reserves any space for it — .page-content silently grows
+  to fill the FULL remaining height, and the fixed footer then floats on
+  top of whatever is at the bottom of the page, covering it. Every form
+  had to guess a magic padding-bottom value to avoid being hidden under it.
+
+  The footer is already correctly placed as the last child of
+  .main-content in App.js — removing `position: fixed` (and the
+  bottom/left/right/width/margin-left/z-index that existed only to support
+  fixed positioning) lets normal flexbox layout place it exactly where it
+  belongs, and .page-content (flex: 1) now correctly shrinks to leave real
+  room for it. No form needs a manual padding-bottom hack anymore.
+*/
+.footer {
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+  color: white;
+  text-align: center;
+  padding: 12px 20px;
+  flex-shrink: 0;   /* keeps its natural height inside the flex column */
+}
+
+.footer-content {
+  margin: 0 auto;
+  padding: 0 20px;
+  font-size: 14px;
+}
+
+.footer-content p {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 10px;
+  }
+
+  .footer-content {
+    font-size: 12px;
+  }
+}

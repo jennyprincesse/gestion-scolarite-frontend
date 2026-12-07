@@ -1,0 +1,249 @@
+/* gradesettings.css */
+.gs-container {
+  padding: 20px 25px 80px;
+  background: linear-gradient(135deg, #f0f4f8, #e2e8f0);
+  min-height: 100%;
+  overflow-y: auto;
+}
+
+.gs-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 24px rgba(0,0,0,.1);
+  max-width: 900px;
+  margin: 0 auto;
+  
+}
+
+.gs-title {
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  color: white;
+  margin: 0;
+  padding: 20px 28px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.gs-subtitle {
+  padding: 16px 28px 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.gs-msg {
+  margin: 14px 28px 0;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 14px;
+}
+.gs-msg.success { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.gs-msg.error   { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+.gs-section {
+  padding: 22px 28px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.gs-section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin: 0 0 6px;
+}
+
+.gs-pass-note {
+  font-size: 12px;
+  font-weight: 500;
+  color: #16a34a;
+  background: #dcfce7;
+  padding: 2px 8px;
+  border-radius: 20px;
+  margin-left: 8px;
+}
+
+.gs-section-desc {
+  font-size: 13px;
+  color: #64748b;
+  margin: 0 0 18px;
+  line-height: 1.5;
+}
+.gs-section-desc code {
+  background: #f1f5f9;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #1e3a8a;
+}
+
+/* Weight row */
+.gs-weight-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.gs-weight-block { flex: 1; min-width: 200px; }
+.gs-weight-block label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+.gs-slider-wrap { display: flex; align-items: center; gap: 12px; }
+
+.gs-slider {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+}
+.cc-slider   { background: linear-gradient(to right, #3b82f6, #93c5fd); }
+.exam-slider { background: linear-gradient(to right, #10b981, #6ee7b7); }
+.gs-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: white;
+  border: 3px solid #1e3a8a;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,.2);
+}
+
+.gs-pct {
+  font-size: 22px;
+  font-weight: 800;
+  color: #1e3a8a;
+  min-width: 52px;
+  text-align: right;
+}
+
+.gs-divider {
+  font-size: 22px;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.gs-total {
+  font-size: 24px;
+  font-weight: 800;
+  min-width: 70px;
+  text-align: center;
+  padding: 8px 14px;
+  border-radius: 10px;
+}
+.gs-total.ok  { background: #dcfce7; color: #16a34a; }
+.gs-total.err { background: #fee2e2; color: #dc2626; }
+
+/* Preview */
+.gs-preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #475569;
+}
+.gs-preview-arrow { color: #94a3b8; font-size: 16px; }
+.gs-preview-result { color: #1e3a8a; font-weight: 600; }
+
+/* Scale table */
+.gs-table-wrap { overflow-x: auto; border-radius: 12px;  border: 1px solid #e2e8f0; }
+
+.gs-table { width: 100%; border-collapse: collapse; min-width: 500px; }
+.gs-table thead tr { background: linear-gradient(135deg, #1e3a8a, #2563eb); }
+.gs-table th {
+  padding: 12px 14px;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  text-align: center;
+}
+.gs-table td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; text-align: center; }
+.gs-table tbody tr:last-child td { border-bottom: none; }
+.gs-table tbody tr:hover { background: #f8fafc !important; }
+
+.gs-pass-row { background: #f0fdf4; }
+.gs-fail-row { background: #fff5f5; }
+
+.gs-input {
+  padding: 7px 10px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  width: 85px;
+  text-align: center;
+  transition: border-color .2s;
+  box-sizing: border-box;
+}
+.gs-input.grade-input { width: 50px; font-weight: 700; font-size: 16px; }
+.gs-input.label-input { width: 150px; text-align: left; }
+.gs-input:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,.1); }
+
+.gs-center { text-align: center; }
+
+.gs-badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+.gs-badge.pass { background: #dcfce7; color: #166534; }
+.gs-badge.fail { background: #fee2e2; color: #991b1b; }
+
+/* Assessment types */
+.gs-types { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.gs-type-card {
+  padding: 20px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+}
+.cc-card   { background: #eff6ff; border-color: #bfdbfe; }
+.exam-card { background: #f0fdf4; border-color: #bbf7d0; }
+
+.gs-type-icon  { font-size: 28px; margin-bottom: 8px; }
+.gs-type-name  { font-size: 14px; font-weight: 700; color: #1e293b; margin-bottom: 6px; }
+.gs-type-desc  { font-size: 12px; color: #64748b; line-height: 1.5; margin-bottom: 8px; }
+.gs-type-weight { font-size: 13px; color: #1e3a8a; font-weight: 600; }
+
+/* Buttons */
+.gs-btn-row {
+  display: flex;
+  gap: 14px;
+  justify-content: flex-end;
+  padding: 20px 28px 26px;
+  border-top: 1px solid #f1f5f9;
+  flex-wrap: wrap;
+}
+.gs-btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+}
+.gs-btn.save  { background: linear-gradient(135deg,#1e3a8a,#2563eb); color: white; }
+.gs-btn.reset { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+.gs-btn.save:hover  { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(37,99,235,.3); }
+.gs-btn.reset:hover { background: #e2e8f0; }
+
+@media (max-width: 700px) {
+  .gs-container { padding: 12px 12px 80px; }
+  .gs-section   { padding: 16px; }
+  .gs-weight-row { flex-direction: column; }
+  .gs-types { grid-template-columns: 1fr; }
+  .gs-btn-row { flex-direction: column; padding: 16px; }
+  .gs-btn { width: 100%; text-align: center; }
+}

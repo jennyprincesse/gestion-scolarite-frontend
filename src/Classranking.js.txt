@@ -1,0 +1,256 @@
+// classranking.js
+import React, { useState, useEffect, useCallback } from 'react';
+import { useLanguage } from './LanguageContext';
+import './Classranking.css';
+
+function ClassRanking() {
+  const { t } = useLanguage();
+  const [specialities, setSpecialities] = useState([]);
+  const [levels, setLevels]             = useState([]);
+  const [selectedSpeciality, setSelectedSpeciality] = useState('');
+  const [selectedLevel, setSelectedLevel]           = useState('');
+  const [selectedYear, setSelectedYear]             = useState('');
+  const [students, setStudents]         = useState([]);
+  const [meta, setMeta]                 = useState(null);
+  const [loading, setLoading]           = useState(false);
+  const [error, setError]               = useState('');
+
+  // Pick up academic year from header
+  useEffect(() => {
+    const saved = localStorage.getItem('selectedAcademicYear');
+    if (saved) setSelectedYear(saved);
+
+    const handler = (e) => setSelectedYear(e.detail.year);
+    window.addEventListener('academicYearChanged', handler);
+    return () => window.removeEventListener('academicYearChanged', handler);
+  }, []);
+
+  // Load filter dropdowns when year changes
+  const fetchFilters = useCallback(async () => {
+    if (!selectedYear) return;
+    try {
+      const res  = await fetch(
+        `http://localhost:8000/api/Students/ranking-filters/?year=${encodeURIComponent(selectedYear)}`
+      );
+      const data = await res.json();
+      if (data.success) {
+        setSpecialities(data.specialities);
+        setLevels(data.levels);
+      }
+    } catch (e) {
+      console.error('Filter fetch error:', e);
+    }
+  }, [selectedYear]);
+
+  useEffect(() => { fetchFilters(); }, [fetchFilters]);
+
+  // Fetch ranking
+  const fetchRanking = useCallback(async () => {
+    if (!selectedSpeciality || !selectedLevel || !selectedYear) return;
+    setLoading(true);
+    setError('');
+    setStudents([]);
+    setMeta(null);
+    try {
+      const url =
+        `http://localhost:8000/api/Students/ranking/` +
+        `?speciality_id=${selectedSpeciality}` +
+        `&level_id=${selectedLevel}` +
+        `&year=${encodeURIComponent(selectedYear)}`;
+      const res  = await fetch(url);
+      const data = await res.json();
+      if (data.success) {
+        setStudents(data.students);
+        setMeta({
+          speciality_name: data.speciality_name,
+          level_name:      data.level_name,
+          academic_year:   data.academic_year,
+          total_students:  data.total_students,
+        });
+      } else {
+        setError(data.error || t('errorLoading') + ' ' + t('classRankingTitle').toLowerCase());
+      }
+    } catch (e) {
+      setError(t('cannotConnect'));
+    } finally {
+      setLoading(false);
+    }
+  }, [selectedSpeciality, selectedLevel, selectedYear]);
+
+  useEffect(() => { fetchRanking(); }, [fetchRanking]);
+
+  const getRankBadge = (rank) => {
+    if (rank === 1) return '🥇';
+    if (rank === 2) return '🥈';
+    if (rank === 3) return '🥉';
+    return `#${rank}`;
+  };
+
+  return (
+    <div className="ranking-container">
+      <style>{`
+        @media print {
+          .no-print { display:none !important; }
+          .ranking-print-title { display:block !important; }
+
+          /* FIX: the on-screen table wrapper scrolls (overflow-x/y auto)
+             for a comfortable UI, but at print time that produced a
+             visible scrollbar artifact and could cut off content past
+             the visible width/height. Print must let it flow freely
+             instead of scrolling. */
+          .ranking-table-wrapper, .table-wrapper, .table-container {
+            overflow: visible !important;
+            height: auto !important;
+            max-height: none !important;
+            margin-top: 16px !important;   /* pushes the table down so
+                                               the logo never sits on
+                                               top of / touches it */
+          }
+          table {
+            width: 100% !important; min-width: 0 !important;
+            font-size: 10px !important;
+            margin-top: 6px !important;
+          }
+          th, td { padding: 5px 6px !important; }
+          @page { size: A4 portrait; margin: 10mm; }
+          .print-only-logo-header { display:flex !important; justify-content:center; margin-top:10px; margin-bottom:14px; }
+        }
+        .ranking-print-title { display:none; }
+      `}</style>
+
+      {/* ── Filter bar ── */}
+      <div className="ranking-header">
+        <div className="print-only-logo-header" style={{ display:'none' }}>
+          <img src="/logo.png" alt="Logo" style={{ width:44, height:44, objectFit:'contain' }} />
+        </div>
+        <h2 className="ranking-title">
+          {t('classRankingTitle')} {selectedYear && `— ${selectedYear}`}
+        </h2>
+        <p className="ranking-print-title" style={{ margin:'2px 0 10px', fontWeight:700 }}>
+          {meta ? `${meta.speciality_name} — ${t('level')} ${meta.level_name} — ${meta.academic_year}` : ''}
+        </p>
+
+        <div className="ranking-filters no-print">
+          <div className="filter-group">
+            <label>{t('speciality')}</label>
+            <select
+              value={selectedSpeciality}
+              onChange={(e) => { setSelectedSpeciality(e.target.value); setSelectedLevel(''); }}
+              className="filter-select"
+            >
+              <option value="">{t('selectSpeciality')}</option>
+              {specialities.map(s => (
+                <option key={s.id} value={s.id}>{s.name}</option>
+              ))}
+            </select>
+          </div>
+
+          <div className="filter-group">
+            <label>{t('level')}</label>
+            <select
+              value={selectedLevel}
+              onChange={(e) => setSelectedLevel(e.target.value)}
+              className="filter-select"
+              disabled={!selectedSpeciality}
+            >
+              <option value="">{t('selectLevel')}</option>
+              {levels.map(l => (
+                <option key={l.id} value={l.id}>{l.name}</option>
+              ))}
+            </select>
+          </div>
+
+          {students.length > 0 && (
+            <button onClick={() => window.print()} style={{
+              background:'#1e3a8a', color:'white', border:'none',
+              padding:'9px 18px', borderRadius:8, cursor:'pointer',
+              fontSize:13, fontWeight:600, alignSelf:'flex-end'
+            }}>🖨️ {t('print')}</button>
+          )}
+        </div>
+      </div>
+
+      {/* ── Meta pill strip ── */}
+      {meta && !loading && students.length > 0 && (
+        <div className="ranking-meta">
+          <span className="meta-pill blue">{meta.speciality_name}</span>
+          <span className="meta-pill purple">{t('level')} {meta.level_name}</span>
+          <span className="meta-pill gray">{meta.academic_year}</span>
+          <span className="meta-pill green">{meta.total_students} {t('students')}</span>
+          <span className="meta-pill orange">{t('passNote')}</span>
+        </div>
+      )}
+
+      {/* ── Loading ── */}
+      {loading && (
+        <div className="ranking-loading">
+          <div className="spinner"></div>
+          <p>{t('loadingData')}</p>
+        </div>
+      )}
+
+      {/* ── Error ── */}
+      {error && <div className="ranking-error">{error}</div>}
+
+      {/* ── Prompt ── */}
+      {!loading && !error && (!selectedSpeciality || !selectedLevel) && (
+        <div className="ranking-prompt">
+          👆 {t('selectSpecLevelHint')}
+        </div>
+      )}
+
+      {/* ── Table ── */}
+      {!loading && !error && students.length > 0 && (
+        <div className="ranking-table-wrapper">
+          <table className="ranking-table">
+            <thead>
+              <tr>
+                <th>{t('rank') || 'RANK'}</th>
+                <th>{t('studentName')}</th>
+                <th>{t('regNumber')}</th>
+                <th>{t('ccMark')}</th>
+                <th>{t('normalMark')}</th>
+                <th>{t('combined') || 'COMBINED'}</th>
+                <th>{t('average')}</th>
+                <th>{t('status')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {students.map((s) => (
+                <tr
+                  key={s.id}
+                  className={
+                    s.rank <= 3
+                      ? `top-rank rank-${s.rank}`
+                      : s.passed ? 'pass-row' : 'fail-row'
+                  }
+                >
+                  <td className="rank-cell">{getRankBadge(s.rank)}</td>
+                  <td className="name-cell">{s.name}</td>
+                  <td className="center">{s.registration_number}</td>
+                  <td className="center">{s.total_cc}</td>
+                  <td className="center">{s.total_normal}</td>
+                  <td className="center bold">{s.combined_total}</td>
+                  <td className="center bold">{s.average}</td>
+                  <td className="center">
+                    <span className={`status-badge ${s.passed ? 'pass' : 'fail'}`}>
+                      {s.status}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {!loading && !error && selectedSpeciality && selectedLevel && students.length === 0 && (
+        <div className="ranking-prompt">
+          {t('noStudentsFoundForCourse')} {selectedYear}.
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default ClassRanking;

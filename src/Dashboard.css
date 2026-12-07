@@ -1,0 +1,62 @@
+.dashboard { padding: 35px; }
+
+.dashboard-title { color: #333; margin-bottom: 20px; margin-top: 1px; font-size: 28px; }
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.dashboard-card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 5px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  height: 198px;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.card-students  { border-top: 5px solid #3498db; }
+.card-teachers  { border-top: 5px solid #2ecc71; }
+.card-courses   { border-top: 5px solid #e74c3c; }
+.card-grades    { border-top: 5px solid #f39c12; }
+
+.card-icon { font-size: 48px; margin-bottom: 15px; }
+.card-students .card-icon  { color: #3498db; }
+.card-teachers .card-icon  { color: #2ecc71; }
+.card-courses .card-icon   { color: #e74c3c; }
+.card-grades .card-icon    { color: #f39c12; }
+
+/* TITLE: plain black text, no background, no box */
+.card-title {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #1e293b;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+.card-value { font-size: 36px; font-weight: bold; margin-bottom: 5px; }
+.card-students .card-value { color: #3498db; }
+.card-teachers .card-value { color: #2ecc71; }
+.card-courses .card-value  { color: #e74c3c; }
+.card-grades .card-value   { color: #f39c12; }
+
+/* DESCRIPTION: light blue readable text */
+.card-description { color: #60a5fa; font-size: 14px; margin-top: 5px; }
+
+@media (max-width: 768px) { .dashboard-cards { grid-template-columns: 1fr; } }

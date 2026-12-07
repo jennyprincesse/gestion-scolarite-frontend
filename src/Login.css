@@ -1,0 +1,154 @@
+/* Login.css - light blue page background, white form card */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+.App {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #bfdbfe;
+  height: 100vh;
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow: auto;
+}
+
+form {
+  background: white;
+  max-width: 480px;
+  border-radius: 16px;
+  padding: 60px 44px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  box-sizing: border-box;
+}
+
+/*
+  Shared compact blue header (bleeds to the card's edges via negative
+  margin). Kept as a bare `h2` rule (no !important this time) so
+  Applogout.js's standalone <h2> still gets it automatically.
+*/
+h2 {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+  color: #ffffff;
+  margin: -60px -44px 24px;
+  padding: 12px 44px;
+  border-radius: 16px 16px 0 0;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+/*
+  FIX (white gap above the header / FR-EN button not "in" the header bar):
+  the FR/EN toggle used to be its own plain div ABOVE the <h2>, sitting in
+  the form's normal padded area — so you'd see plain white space (the
+  form's own padding) with the toggle floating in it, THEN the blue bar
+  below. Wrapping title + toggle together in one .login-header bar (this
+  bar carries the background/bleed instead of the h2 alone) means the
+  whole top of the form is blue immediately, with the toggle sitting
+  inside it — no white space above anything.
+*/
+.login-header {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+  margin: -60px -44px 24px;
+  padding: 12px 44px;
+  border-radius: 16px 16px 0 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-header h2 {
+  background: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+}
+
+.login-header .lang-toggle {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.4);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+}
+
+.login-header .lang-toggle:hover {
+  background: rgba(255,255,255,0.25);
+}
+
+/* Labels - dark blue, clearly readable on white */
+label {
+  display: block;
+  color: #1e3a8a;
+  margin-bottom: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.4px;
+}
+
+input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #dbeafe;
+  border-radius: 10px;
+  font-size: 15px;
+  box-sizing: border-box;
+  background: #f8fafc;
+  color: #1e293b;
+  transition: border-color 0.2s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  background: white;
+}
+
+.user { margin-top: 20px; margin-bottom: 24px; }
+.password { margin-top: 20px; margin-bottom: 34px; }
+
+.send {
+  margin-top: 8px;
+  width: 100%;
+  padding: 14px;
+  background: #1e3a8a;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.send:hover {
+  background: #1e40af;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(30,58,138,0.3);
+}
+
+.send:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 560px) {
+  form { padding: 32px 24px; }
+  h2 { font-size: 20px; margin: -32px -24px 16px; padding: 10px 24px; }
+  .login-header { margin: -32px -24px 16px; padding: 10px 24px; }
+}

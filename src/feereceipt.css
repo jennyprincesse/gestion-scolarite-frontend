@@ -1,0 +1,295 @@
+/* feereceipt.css — Fixed width, no overflow */
+
+.receipt-controls {
+  display: flex;
+  gap: 12px;
+  padding: 14px 20px;
+  background: #1e293b;
+  justify-content: center;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.receipt-print-btn {
+  background: #0f766e;
+  color: white;
+  border: none;
+  padding: 10px 28px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.receipt-back-btn {
+  background: #475569;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.receipt-page {
+  background: #f1f5f9;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* ── The receipt card — FIXED WIDTH, no overflow ── */
+.receipt-document {
+  width: min(540px, 100%);   /* FIX: was a rigid 540px with no fallback —
+                                 on a narrower viewport/parent this could
+                                 overflow horizontally (and get clipped by
+                                 an ancestor's overflow:hidden). Now it
+                                 never exceeds the space actually available. */
+  max-width: 540px;
+  margin: 28px auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 6px 30px rgba(0,0,0,0.12);
+  padding: 20px 24px;   /* was 28px 32px — tighter so the growing content
+                            (payment history + brought items) never feels
+                            oversized or forces the page to run long */
+  box-sizing: border-box;
+  overflow: hidden;      /* clip anything that tries to escape */
+}
+
+.receipt-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.receipt-logo {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.receipt-institution-name {
+  margin: 0;
+  font-size: 16px;   /* was 17px */
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.receipt-institution-sub {
+  margin: 3px 0 0;
+  font-size: 9px;   /* was 10px */
+  color: #64748b;
+  font-style: italic;
+}
+
+.receipt-divider {
+  height: 2px;
+  background: linear-gradient(to right, #1e3a8a, #3b82f6, #e2e8f0);
+  border-radius: 99px;
+  margin: 10px 0;   /* was 14px — content now denser */
+}
+
+.receipt-meta-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.receipt-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.receipt-meta-label {
+  font-size: 9px;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.receipt-meta-value {
+  font-size: 12px;   /* was 13px */
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.receipt-section-title {
+  font-size: 8px;   /* was 9px */
+  font-weight: 800;
+  color: #1e3a8a;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 6px;   /* was 7px */
+  border-left: 3px solid #1e3a8a;
+  padding-left: 7px;
+}
+
+.receipt-info-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;   /* was 6px */
+  margin-bottom: 3px;
+}
+
+.receipt-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 0;   /* was 5px 0 */
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.receipt-info-label {
+  font-size: 9px;   /* was 10px */
+  color: #64748b;
+  font-weight: 500;
+  flex-shrink: 0;
+  margin-right: 8px;
+}
+
+.receipt-info-value {
+  font-size: 10.5px;   /* was 11.5px */
+  color: #1e293b;
+  text-align: right;
+}
+
+.receipt-item-date {
+  font-size: 8px !important;
+  color: #94a3b8 !important;
+}
+
+.receipt-bold { font-weight: 700; }
+.receipt-blue { color: #1e3a8a; }
+
+/*
+  Payment detail rows — reuses the exact same flex .receipt-info-row
+  pattern as Student Information above, instead of a <table>. FIX: the
+  previous <table style="table-layout:fixed"> approach kept having its
+  amount column end up too narrow no matter how the column widths were
+  tuned (first without a <colgroup> at all, then with one) — fixed-layout
+  tables size columns from the header row and don't renegotiate for
+  longer content below. A flex row has no such fixed column: label and
+  value share the row's width based on their actual content, so the
+  amount is never clipped, exactly like every other info row in this
+  document that never had this problem.
+*/
+.receipt-paid   { color: #16a34a !important; }
+.receipt-amount { text-align: right; font-weight: 600; }
+
+.receipt-row-zero {
+  color: #16a34a !important;
+  background: #f0fdf4 !important;
+  padding: 6px 8px !important;
+  border-radius: 6px;
+  border-bottom: none !important;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.receipt-row-remaining {
+  color: #dc2626 !important;
+  background: #fff5f5 !important;
+  padding: 6px 8px !important;
+  border-radius: 6px;
+  border-bottom: none !important;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.receipt-notes {
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: #fef9ec;
+  border-left: 3px solid #f59e0b;
+  border-radius: 4px;
+  font-size: 11px;
+  color: #92400e;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.receipt-signature-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 8px;
+  gap: 16px;
+}
+
+.receipt-signature-box { flex: 1; }
+
+.receipt-signature-line {
+  height: 1px;
+  background: #1e293b;
+  margin-bottom: 6px;
+  width: 160px;
+}
+
+.receipt-signature-label {
+  font-size: 9px;
+  color: #64748b;
+  margin: 0;
+}
+
+.receipt-footer {
+  margin-top: 16px;
+  text-align: center;
+  padding-top: 12px;
+  border-top: 1px dashed #cbd5e1;
+}
+
+.receipt-footer p {
+  font-size: 10px;
+  color: #64748b;
+  margin: 3px 0;
+  font-style: italic;
+}
+
+.receipt-footer-sub {
+  font-size: 9px;
+  color: #94a3b8 !important;
+}
+
+/* ══════════ PRINT ══════════ */
+@media print {
+  .no-print,
+  .receipt-controls { display: none !important; }
+
+  body { background: white !important; margin: 0; padding: 0; }
+
+  .receipt-page { background: white !important; }
+
+  .receipt-document {
+    width: 100% !important;
+    max-width: none !important;   /* was 190mm — let it use the FULL
+                                       printable width instead of an
+                                       artificial cap that made it look
+                                       narrow and small on the page */
+    margin: 0 !important;
+    padding: 10px 16px !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  /* Tighter margins = more usable width on the page (was 12mm all
+     round → 8mm), directly addressing "the receipt looks small". */
+  .receipt-institution-name  { font-size: 16px !important; }
+  .receipt-institution-sub   { font-size: 10px !important; }
+  .receipt-section-title     { font-size: 9px  !important; margin-bottom: 5px !important; }
+  .receipt-info-label        { font-size: 10px !important; }
+  .receipt-info-value        { font-size: 11px !important; }
+  .receipt-info-row          { padding: 3px 0 !important; }
+  .receipt-divider           { margin: 8px 0 !important; }
+
+  @page { size: A4 portrait; margin: 8mm; }
+}

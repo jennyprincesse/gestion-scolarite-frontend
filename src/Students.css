@@ -1,0 +1,189 @@
+.students {
+  padding: 35px;
+}
+
+.students-title {
+  color: #333;
+  margin-bottom: 20px;
+  margin-top: 1px;
+  font-size: 28px;
+}
+
+.students-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 10px; 
+  margin-bottom: 30px;
+}
+
+.students-card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 5px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  height: 198px;
+}
+
+.students-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Card color variants */
+.card-all {
+  border-top: 5px solid #3498db; /* Blue */
+}
+
+.card-level {
+  border-top: 5px solid #2ecc71; /* Green */
+}
+
+.card-speciality {
+  border-top: 5px solid #9b59b6; /* Purple */
+}
+
+.card-add {
+  border-top: 5px solid #e74c3c; /* Red */
+}
+
+/* Icon styling */
+.card-icon {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.card-all .card-icon {
+  color: #3498db;
+}
+
+.card-level .card-icon {
+  color: #2ecc71;
+}
+
+.card-speciality .card-icon {
+  color: #9b59b6;
+}
+
+.card-add .card-icon {
+  color: #e74c3c;
+}
+
+/* Title styling */
+.card-title {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
+
+/* Value styling */
+.card-value {
+  font-size: 42px;
+  font-weight: bold;
+  margin-bottom: 5px;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-all .card-value {
+  color: #3498db;
+}
+
+.card-level .card-value {
+  color: #2ecc71;
+}
+
+.card-speciality .card-value {
+  color: #9b59b6;
+}
+
+.card-add .card-value {
+  color: #e74c3c;
+  font-size: 36px;
+}
+
+/* Description styling */
+.card-description {
+  color: #60a5fa;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .students-cards {
+    grid-template-columns: 1fr; 
+  }
+  
+  .students-card {
+    height: auto;
+    min-height: 200px;
+    padding: 20px;
+  }
+  
+  
+}
+/* Loading spinner */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  background: white;
+  border-radius: 12px;
+  margin: 20px;
+}
+
+.spinner {
+  border: 4px solid #e2e8f0;
+  border-top: 4px solid #3b82f6;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.card-ranking {
+  border-top: 5px solid #f59e0b;
+}
+.card-ranking .card-icon {
+  color: #f59e0b;
+}
+ 
+/* Result Summary card — teal/cyan */
+.card-results {
+  border-top: 5px solid #0891b2;
+}
+.card-results .card-icon {
+  color: #0891b2;
+}
+/* NEW (item #7): Manage Specialities/Levels card — slate/gray, since
+   this is an admin/config action rather than a data view. */
+.card-manage {
+  border-top: 5px solid #64748b;
+}
+.card-manage .card-icon {
+  color: #64748b;
+}
+/* Reset card-title — no dark background box */
+.card-title {
+  background: none !important;
+  padding: 4px 0 !important;
+  border-radius: 0 !important;
+  color: #1e293b !important;
+}
+.card-description { color: #60a5fa !important; }

@@ -1,0 +1,1016 @@
+// transcript.js - COMPLETE FIXED VERSION (NO ERRORS, NO WARNINGS)
+import { loadGradeSettings } from './gradesettings';
+import React, { useState, useEffect, useCallback } from 'react';
+import { flushSync } from 'react-dom';
+import { useParams, useNavigate } from 'react-router-dom';
+import { useLanguage } from './LanguageContext';
+import './transcript.css';
+
+function Transcript() {
+  const { t, lang } = useLanguage();
+  const lbl = (fr, en) => (lang === 'fr' ? fr : en);
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const [transcript, setTranscript] = useState(null);
+  // NEW: "Code de Préinscription" — editable in case of a mistake.
+  const [preRegCode, setPreRegCode]       = useState('');
+  const [preRegSaving, setPreRegSaving]   = useState(false);
+  const [preRegSaved, setPreRegSaved]     = useState(false);
+  // NEW: whether the code already had a value BEFORE this save — lets us
+  // say "Modifié" instead of always "Enregistré".
+  const [preRegHadValue, setPreRegHadValue] = useState(false);
+  const [lastSaveWasUpdate, setLastSaveWasUpdate] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [selectedYear, setSelectedYear] = useState('');
+  
+  const [batchTranscripts, setBatchTranscripts] = useState([]);
+  const [isBatchMode, setIsBatchMode] = useState(false);
+  const [batchStudents, setBatchStudents] = useState([]);
+
+  useEffect(() => {
+    const savedYear = localStorage.getItem('selectedAcademicYear');
+    if (savedYear) setSelectedYear(savedYear);
+    
+    const storedBatch = sessionStorage.getItem('batchPrintStudents');
+    if (storedBatch) {
+      try {
+        const batchData = JSON.parse(storedBatch);
+        setBatchStudents(batchData);
+        setIsBatchMode(true);
+        sessionStorage.removeItem('batchPrintStudents');
+      } catch (e) {
+        console.error('Error:', e);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    const handleYearChange = (event) => setSelectedYear(event.detail.year);
+    window.addEventListener('academicYearChanged', handleYearChange);
+    return () => window.removeEventListener('academicYearChanged', handleYearChange);
+  }, []);
+
+  const fetchTranscript = useCallback(async (studentId, studentName) => {
+    try {
+      let url = `http://localhost:8000/api/Grades/transcript/${studentId}/`;
+      if (selectedYear && selectedYear !== '0') {
+       
+        url += `?year=${selectedYear.split('-')[0]}`;
+      }
+      const response = await fetch(url);
+      const data = await response.json();
+      if (data.success) {
+        return { ...data.transcript, studentId, studentName };
+      } else {
+        throw new Error(data.error);
+      }
+    } catch (error) {
+      throw error;
+    }
+  }, [selectedYear]);
+
+  const loadSingleTranscript = useCallback(async () => {
+    setLoading(true);
+    setError('');
+    try {
+      const data = await fetchTranscript(id, '');
+      setTranscript(data);
+      setPreRegCode(data?.student?.prereg_code || '');
+      setPreRegHadValue(!!(data?.student?.prereg_code));
+    } catch (error) {
+      setError(error.message || 'Cannot connect to server');
+    } finally {
+      setLoading(false);
+    }
+  }, [id, fetchTranscript]);
+
+  const loadBatchTranscripts = useCallback(async () => {
+    setLoading(true);
+    setError('');
+    try {
+      const transcriptsData = await Promise.all(
+        batchStudents.map(async (student) => {
+          try {
+            return await fetchTranscript(student.id, student.name);
+          } catch (err) {
+            return { error: true, studentName: student.name };
+          }
+        })
+      );
+      const successful = transcriptsData.filter(t => !t.error);
+      setBatchTranscripts(successful);
+    } catch (error) {
+      setError('Error loading transcripts');
+    } finally {
+      setLoading(false);
+    }
+  }, [batchStudents, fetchTranscript]);
+
+  useEffect(() => {
+    if (isBatchMode && batchStudents.length > 0) {
+      loadBatchTranscripts();
+    } else if (id && id !== 'batch') {
+      loadSingleTranscript();
+    }
+  }, [id, isBatchMode, batchStudents, loadBatchTranscripts, loadSingleTranscript]);
+
+  const generateTranscriptHTML = (transcriptData, pageNum, totalPages) => {
+    if (!transcriptData || transcriptData.error) return '';
+    
+    const { student, semester1, semester2, overall } = transcriptData;
+    
+    const studentDob = student.dob || 'Non renseigné';
+    const studentRegNumber = student.registration_number || 'Non renseigné';
+    const studentOption = student.speciality || 'Non spécifié';
+    const studentLevel = student.level || '2';
+    const studentDomain = student.domain || 'Non spécifié';
+    const studentYear = student.academic_year || 'Non spécifié';
+
+    const sem1Avg = semester1.average || 0;
+    const sem2Avg = semester2.average || 0;
+    const overallAvg = overall?.average || 0;
+    const totalCredits = overall?.total_credits || 0;
+
+    let currentLevelNum = parseInt(studentLevel);
+    if (isNaN(currentLevelNum)) {
+      const match = studentLevel.match(/\d+/);
+      currentLevelNum = match ? parseInt(match[0]) : 2;
+    }
+    const nextLevel = currentLevelNum + 1;
+
+    // Get grade text from settings (weights not needed, only scale)
+    const { scale } = loadGradeSettings();
+    const gradeEntry = scale.find(r => overallAvg >= r.min && overallAvg <= r.max);
+    const gradeText = gradeEntry ? gradeEntry.label : 'Poor';
+
+    const semester1Rows = (semester1.courses || []).map((course, idx) => `
+      <tr key="s1-${idx}" class="course-row">
+        <td class="text-center">${course.course_code}</td>
+        <td class="course-title-cell">${course.course_name}</td>
+        <td class="text-center">${course.total_mark.toFixed(2)}</td>
+        <td class="text-center">${course.credit}</td>
+        <td class="text-center">${course.grade_letter}</td>
+        <td class="text-center">${course.session}</td>
+      </tr>
+    `).join('');
+    
+    const semester2Rows = (semester2.courses || []).map((course, idx) => `
+      <tr key="s2-${idx}" class="course-row">
+        <td class="text-center">${course.course_code}</td>
+        <td class="course-title-cell">${course.course_name}</td>
+        <td class="text-center">${course.total_mark.toFixed(2)}</td>
+        <td class="text-center">${course.credit}</td>
+        <td class="text-center">${course.grade_letter}</td>
+        <td class="text-center">${course.session}</td>
+      </tr>
+    `).join('');
+
+    return `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Transcript - ${student.name}</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: white;
+      padding: 20px;
+    }
+    .transcript-paper {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      padding: 20px;
+      padding-bottom: 50px;
+      position: relative;   /* anchor for the watermark below */
+    }
+    /* NEW: MINESUP watermark — large, faint, diagonal text behind the
+       whole document. -webkit-print-color-adjust/print-color-adjust
+       force it to actually print (browsers often skip low-opacity
+       backgrounds by default when printing). */
+    .watermark-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-35deg);
+      font-size: 120px;
+      font-weight: 900;
+      color: rgba(30, 58, 138, 0.16);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 999;   /* FIX: was 0 (behind content) — with the document
+                          having colored section headers and a colored
+                          top banner, sitting BEHIND those opaque colors
+                          made the watermark invisible wherever color
+                          appears. On top + multiply blend keeps it
+                          visible everywhere, including over colors. */
+      mix-blend-mode: multiply;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      color-adjust: exact !important;
+    }
+    .transcript-paper > *:not(.watermark-text) {
+      position: relative;
+      z-index: 1;
+    }
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+    @media print {
+      body {
+        padding: 0;
+        margin: 0;
+      }
+      .transcript-paper {
+        padding: 10mm;
+        padding-bottom: 25mm;
+      }
+      .watermark-text {
+        font-size: 100px;
+      }
+      .no-print {
+        display: none;
+      }
+    }
+    .bilingual-header {
+      text-align: center;
+      /* FIX (item #11 — space between heading and data): was too tight
+         right under the logo/heading block; this now applies to both
+         single and batch print, since batch pulls this same style
+         block directly from here. */
+      margin-bottom: 24px;
+      border-bottom: 2px solid #003366;
+      padding-bottom: 14px;
+    }
+    .header-three-column {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .header-left, .header-right {
+      flex: 1;
+      text-align: center;
+    }
+    .header-center {
+      flex-shrink: 0;
+      text-align: center;
+    }
+    .center-logo {
+      width: 55px;
+      height: 55px;
+      object-fit: contain;
+    }
+    .red-text-under-logo {
+      font-size: 8px;
+      font-weight: bold;
+      color: #cc0000;
+      margin-top: 4px;
+    }
+    .french-text, .english-text {
+      font-size: 8px;
+      font-weight: bold;
+      margin: 2px 0;
+    }
+    .transcript-title-bilingual {
+      font-size: 14px;
+      font-weight: bold;
+      background: #003366;
+      color: white;
+      padding: 8px;
+      margin: 10px 0 0;
+      text-transform: uppercase;
+    }
+    .student-info-two-columns {
+      background: #f9f9f9;
+      border: 1px solid #e0e0e0;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 6px;
+    }
+    .info-columns-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .info-column-left, .info-column-right {
+      flex: 1;
+      min-width: 240px;
+    }
+    .info-field {
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .info-label {
+      font-weight: 700;
+      color: #003366;
+      display: inline-block;
+      min-width: 170px;
+    }
+    .info-value {
+      color: #333;
+    }
+    .table-wrapper-scroll {
+      overflow-x: auto;
+      margin: 15px 0;
+    }
+    .transcript-table-bilingual {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+    .transcript-table-bilingual th {
+      border: 1px solid #000;
+      padding: 8px;
+      background: #2c6e9e;
+      color: white;
+      text-align: center;
+    }
+    .transcript-table-bilingual td {
+      border: 1px solid #ddd;
+      padding: 6px;
+      text-align: center;
+    }
+    .course-title-cell {
+      text-align: left !important;
+    }
+    .semester-title-row td {
+      background: #f0f7ff !important;
+    }
+    .semester-title-cell {
+      background: #f0f7ff !important;
+      font-weight: 800;
+      text-align: center;
+      padding: 10px;
+      font-size: 13px;
+      color: #003366 !important;
+    }
+    .average-row td {
+      background: #f5f5f5;
+      border-top: 2px solid #003366;
+      font-weight: 700;
+    }
+    .summary-outside {
+      margin: 15px 0;
+      padding: 10px 15px;
+      background: #f8fafc;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+    }
+    .summary-line {
+      font-size: 12px;
+      margin: 5px 0;
+    }
+    .summary-value-blue {
+      color: #003366;
+      font-weight: 800;
+      margin-left: 10px;
+    }
+    .footer-box {
+      background: #f5f5f5;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 12px 15px;
+      margin: 15px 0 10px 0;
+    }
+    .footer-box .footer-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0 0 10px 0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #ddd;
+      width: 100%;
+      max-width: 280px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .footer-box .footer-left {
+      font-size: 11px;
+      font-weight: 700;
+      color: #003366;
+      text-transform: uppercase;
+      text-align: left;
+    }
+    .footer-box .footer-right {
+      font-size: 11px;
+      font-weight: 700;
+      color: #003366;
+      text-transform: uppercase;
+      text-align: right;
+    }
+    .footer-box .institute-info {
+      text-align: center;
+      margin: 0;
+      padding: 5px 0 0 0;
+      border-top: none;
+      border-bottom: none;
+    }
+    .footer-box .institute-info p {
+      margin: 3px 0;
+      font-size: 10px;
+      color: #333;
+      font-weight: 500;
+    }
+    .nb-info {
+      text-align: center;
+      margin: 10px 0 0 0;
+      padding-bottom: 0;
+    }
+    .nb-info p {
+      margin: 4px 0;
+      font-size: 8px;
+      color: #555;
+      line-height: 1.4;
+      font-style: italic;
+    }
+    .nb-info p:last-child {
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+    }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .print-controls {
+      text-align: center;
+      margin-bottom: 20px;
+      padding: 10px;
+      background: #f0f0f0;
+      border-radius: 8px;
+    }
+    .print-btn {
+      background: #28a745;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      margin: 0 5px;
+    }
+    .print-btn:hover {
+      background: #218838;
+    }
+  </style>
+</head>
+<body>
+  <div class="transcript-paper">
+    <div class="watermark-text">MINESUP</div>
+    ${totalPages > 1 ? `<div class="no-print print-controls">
+      <button class="print-btn" onclick="window.print();">🖨️ Print This Transcript</button>
+      <button class="print-btn" onclick="window.close();">✕ Close</button>
+    </div>` : ''}
+    
+    <div class="bilingual-header">
+      <div class="header-three-column">
+        <div class="header-left">
+          <div class="french-text">RÉPUBLIQUE DU CAMEROUN</div>
+          <div class="french-text">Paix - Travail - Patrie</div>
+          <div class="asterisks">***********</div>
+          <div class="french-text">MINISTÈRE DE L'ENSEIGNEMENT SUPÉRIEUR</div>
+          <div class="asterisks">***********</div>
+          <div class="french-text">Institut Supérieur Des Technologies, Des Sciences De Commerce Et D'agriculture De Bandga</div>
+        </div>
+        <div class="header-center">
+          <img src="/logo.png" alt="Logo" class="center-logo" onerror="this.style.display='none'">
+          <div class="red-text-under-logo">Technology, Commercial Sciences and Agriculture School of Bandga</div>
+        </div>
+        <div class="header-right">
+          <div class="english-text">REPUBLIC OF CAMEROON</div>
+          <div class="english-text">Peace - Work - Fatherland</div>
+          <div class="asterisks">***********</div>
+          <div class="english-text">MINISTRY OF HIGHER EDUCATION</div>
+          <div class="asterisks">***********</div>
+          <div class="english-text">Higher Institute of Technology, Commercial Sciences and Agriculture of Bandga</div>
+        </div>
+      </div>
+      <div class="transcript-title-bilingual">TRANSCRIPT / RELEVÉ DE NOTES</div>
+    </div>
+
+    <div class="student-info-two-columns">
+      <div class="info-columns-container">
+        <div class="info-column-left">
+          <div class="info-field"><span class="info-label">${lbl('Nom et Prénom', 'Surname and name')}:</span><span class="info-value">${student.name}</span></div>
+          <div class="info-field"><span class="info-label">${lbl('Né(e) le', 'Born On')}:</span><span class="info-value">${studentDob}</span></div>
+          <div class="info-field"><span class="info-label">${lbl('Domaine', 'Domain')}:</span><span class="info-value">${studentDomain}</span></div>
+          <div class="info-field"><span class="info-label">${lbl('Niveau', 'Level')}:</span><span class="info-value">${studentLevel}</span></div>
+        </div>
+        <div class="info-column-right">
+          <div class="info-field"><span class="info-label">${lbl('Filière', 'Option')}:</span><span class="info-value">${studentOption}</span></div>
+          <div class="info-field"><span class="info-label">${lbl('N° Matricule', 'Registration N°')}:</span><span class="info-value">${studentRegNumber}</span></div>
+          <div class="info-field"><span class="info-label">${lbl('Année Académique', 'Academic Year')}:</span><span class="info-value">${studentYear}</span></div>
+          <div class="info-field"><span class="info-label">${lbl('Code de Préinscription', 'Pre-registration Code')}:</span><span class="info-value">${student.prereg_code || '—'}</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrapper-scroll">
+      <table class="transcript-table-bilingual">
+        <thead>
+          <tr>
+            <th>${lbl('Code', 'Code')}</th>
+            <th>${lbl('Intitulé du Cours', 'Course Title')}</th>
+            <th>${lbl('Moyenne/20', 'Average/20')}</th>
+            <th>${lbl('Crédit', 'Credit')}</th>
+            <th>${lbl('Note', 'Grade')}</th>
+            <th>${lbl('Session', 'Session')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="semester-title-row">
+            <td colspan="6" class="semester-title-cell">${lbl('PREMIER SEMESTRE', 'FIRST SEMESTER')}</td>
+          </tr>
+          ${semester1Rows}
+          <tr class="average-row">
+            <td colspan="2" class="text-right"><strong>${lbl('Moyenne du Semestre', 'Semester Average')}:</strong></td>
+            <td class="text-center"><strong>${sem1Avg.toFixed(2)}/20</strong></td>
+            <td colspan="3"></td>
+          </tr>
+
+          <tr class="semester-title-row">
+            <td colspan="6" class="semester-title-cell">${lbl('DEUXIÈME SEMESTRE', 'SECOND SEMESTER')}</td>
+          </tr>
+          ${semester2Rows}
+          <tr class="average-row">
+            <td colspan="2" class="text-right"><strong>${lbl('Moyenne du Semestre', 'Semester Average')}:</strong></td>
+            <td class="text-center"><strong>${sem2Avg.toFixed(2)}/20</strong></td>
+            <td colspan="3"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="summary-outside">
+      <div class="summary-line">${lbl('Total des Crédits', 'Total credits')}: <span class="summary-value-blue">${totalCredits}</span></div>
+      <div class="summary-line">${lbl('Moyenne Générale', 'General Average')}: <span class="summary-value-blue">${overallAvg.toFixed(2)}/20</span></div>
+      <div class="summary-line">${lbl('Mention', 'Grade')}: <span class="summary-value-blue">${gradeText}</span></div>
+      <div class="summary-line">${lbl('Décision', 'Decision')}: <span class="summary-value-blue">${overallAvg >= 10 ? `${lbl('Admis en', 'Admitted to level')} ${nextLevel}` : lbl('Échec', 'Failed')}</span></div>
+    </div>
+
+    <div class="footer-box">
+      <div class="footer-line">
+        <span class="footer-left">${lbl('Fait à Bafoussam, le', 'Bafoussam the')}</span>
+        <span class="footer-right">${lbl('Affaires Académiques', 'Academic Affairs')}</span>
+      </div>
+      <div class="institute-info">
+        <p>Higher Institute of Technology, Commercial Sciences and Agriculture of Bandga</p>
+        <p>isstecoabafoussam@yahoo.com Tel : (+237) 690468023</p>
+      </div>
+    </div>
+
+    <div class="nb-info">
+      <p>NB: Only one copy of the transcript is issued. The holder can reproduce and obtain certified copies.</p>
+      <p>NB: Il n'est délivré qu'un seul exemplaire de ce document, le titulaire peut en obtenir autant de copies conformes que nécessaire.</p>
+    </div>
+  </div>
+</body>
+</html>`;
+  };
+
+  const handleBatchPrintDirect = async () => {
+    // FIX: the code is now REQUIRED for every single selected student —
+    // not just asked-but-skippable. We collect and SAVE each one first,
+    // confirming the save succeeded, and only open the print window
+    // once every single transcript's code is confirmed registered. If
+    // any one student is cancelled, the whole batch print is aborted.
+    for (let i = 0; i < batchTranscripts.length; i++) {
+      const studentName = batchTranscripts[i]?.student?.name || `Étudiant ${i + 1}`;
+      let existingCode = batchTranscripts[i]?.student?.prereg_code || '';
+
+      let entered = existingCode;
+      while (!entered || !entered.trim()) {
+        entered = window.prompt(
+          lbl(
+            `Code de Préinscription requis pour ${studentName} :`,
+            `Pre-registration Code required for ${studentName}:`
+          ),
+          ''
+        );
+        if (entered === null) {
+          alert(lbl(
+            'Impression annulée : un code de préinscription est requis pour chaque étudiant.',
+            'Print cancelled: a pre-registration code is required for every student.'
+          ));
+          return; // abort the whole batch — nothing gets printed
+        }
+      }
+      entered = entered.trim();
+      batchTranscripts[i].student.prereg_code = entered;
+
+      if (entered !== existingCode && batchTranscripts[i]?.student?.id) {
+        try {
+          const res = await fetch('http://localhost:8000/api/Grades/prereg-code/save/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              student_id: batchTranscripts[i].student.id,
+              year: selectedYear,
+              code: entered
+            })
+          });
+          const data = await res.json();
+          if (!data.success) {
+            alert(lbl(
+              `Échec de l'enregistrement du code pour ${studentName}. Impression annulée.`,
+              `Failed to save the code for ${studentName}. Print cancelled.`
+            ));
+            return;
+          }
+        } catch {
+          alert(lbl(
+            `Impossible d'enregistrer le code pour ${studentName}. Impression annulée.`,
+            `Could not save the code for ${studentName}. Print cancelled.`
+          ));
+          return;
+        }
+      }
+    }
+
+    // All codes confirmed saved — now actually build and open the
+    // print window.
+    const printWindow = window.open('', '_blank');
+    if (!printWindow) {
+      alert('Please allow pop-ups to print multiple transcripts');
+      return;
+    }
+    
+    // FIX (item #11 — batch print looked different from single print):
+    // this used to hand-duplicate ~280 lines of CSS that had drifted
+    // out of sync with the actual single-transcript generator below.
+    // Extracting the <style> block directly from generateTranscriptHTML
+    // means batch and single print can never diverge again — there is
+    // only one source for this styling now.
+    const sampleHtmlForStyle = generateTranscriptHTML(batchTranscripts[0], 1, batchTranscripts.length);
+    const styleMatch = sampleHtmlForStyle.match(/<style>[\s\S]*?<\/style>/);
+    const sharedStyle = styleMatch ? styleMatch[0] : '<style></style>';
+
+    let combinedHtml = `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>${lbl('Relevés de Notes', 'Transcripts')} - ${batchTranscripts.length} ${lbl('étudiants', 'students')}</title>
+  ${sharedStyle}
+</head>
+<body>
+  <div class="print-controls no-print">
+    <button class="print-btn" onclick="window.print();">🖨️ Print All (${batchTranscripts.length} Transcripts = ${batchTranscripts.length} Pages)</button>
+    <button class="print-btn" onclick="window.close();">✕ Close</button>
+  </div>`;
+    
+    for (let i = 0; i < batchTranscripts.length; i++) {
+      const transcriptHtml = generateTranscriptHTML(batchTranscripts[i], i + 1, batchTranscripts.length);
+      // FIX (item #10 — batch print slow): the previous version used a
+      // greedy backtracking regex (`[\s\S]*`) to pull the transcript
+      // content out of a freshly-regenerated full HTML document for
+      // EVERY student in the batch. Plain substring indexing does the
+      // same extraction without any regex backtracking cost, and
+      // scales linearly instead of however the regex engine happened
+      // to behave as documents got longer.
+      const startIdx = transcriptHtml.indexOf('<div class="transcript-paper">');
+      const endIdx = transcriptHtml.lastIndexOf('</body>');
+      if (startIdx !== -1 && endIdx !== -1) {
+        combinedHtml += transcriptHtml.substring(startIdx, endIdx);
+      }
+    }
+    
+    combinedHtml += `</body>\n</html>`;
+    
+    printWindow.document.write(combinedHtml);
+    printWindow.document.close();
+    printWindow.focus();
+    setTimeout(() => {
+      printWindow.print();
+    }, 500);
+  };
+
+  // NEW: save/correct the "Code de Préinscription".
+  const handleSavePreRegCode = async (codeOverride) => {
+    const codeToSave = codeOverride !== undefined ? codeOverride : preRegCode;
+    if (!transcript?.student?.id || preRegSaving) return;
+    const wasAlreadySet = preRegHadValue;
+    setPreRegSaving(true);
+    setPreRegSaved(false);
+    try {
+      const res = await fetch('http://localhost:8000/api/Grades/prereg-code/save/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          student_id: transcript.student.id,
+          year: selectedYear,
+          code: codeToSave
+        })
+      });
+      const data = await res.json();
+      if (data.success) {
+        setLastSaveWasUpdate(wasAlreadySet);
+        setPreRegSaved(true);
+        setPreRegHadValue(!!codeToSave);
+        setTimeout(() => setPreRegSaved(false), 2000);
+      }
+    } catch {}
+    finally { setPreRegSaving(false); }
+  };
+
+  const handlePrint = () => {
+    if (isBatchMode) {
+      handleBatchPrintDirect();
+    } else {
+      // FIX: the code is now REQUIRED to print — an empty value is no
+      // longer accepted. The prompt keeps re-asking until a non-empty
+      // code is given; if the person cancels, printing is aborted
+      // entirely (no page is sent to the printer).
+      let entered = preRegCode || '';
+      while (!entered || !entered.trim()) {
+        entered = window.prompt(
+          lbl(
+            'Le Code de Préinscription est requis pour imprimer ce relevé :',
+            'Pre-registration Code is required to print this transcript:'
+          ),
+          ''
+        );
+        if (entered === null) {
+          // Cancelled — do not print.
+          return;
+        }
+      }
+      entered = entered.trim();
+      // FIX: setPreRegCode() alone only *schedules* a re-render — if
+      // window.print() runs right after, it can capture the OLD screen
+      // (still showing the previous/blank code), which is exactly why
+      // the code only appeared correctly on a second print attempt.
+      // flushSync forces React to apply this update and repaint the
+      // page BEFORE we move on to opening the print dialog.
+      flushSync(() => {
+        setPreRegCode(entered);
+      });
+      // Save it (awaiting isn't practical inside a plain click handler,
+      // but the save request is fired immediately and print only
+      // proceeds once it's kicked off).
+      handleSavePreRegCode(entered);
+
+      // NEW: default the "Save as PDF" filename to the student's name
+      // instead of the page's generic title.
+      const previousTitle = document.title;
+      const studentName = transcript?.student?.name || 'Transcript';
+      document.title = studentName.replace(/[\\/:*?"<>|]/g, '').trim();
+      window.print();
+      setTimeout(() => { document.title = previousTitle; }, 1000);
+    }
+  };
+
+  const handleClose = () => {
+    navigate('/Grades/allgrades');
+  };
+
+  const renderSingleTranscriptOnScreen = (transcriptData) => {
+    if (!transcriptData || transcriptData.error) return null;
+    
+    const { student, semester1, semester2, overall } = transcriptData;
+    
+    const studentDob = student.dob || 'Non renseigné';
+    const studentRegNumber = student.registration_number || 'Non renseigné';
+    const studentOption = student.speciality || 'Non spécifié';
+    const studentLevel = student.level || '2';
+    const studentDomain = student.domain || 'Non spécifié';
+    const studentYear = student.academic_year || 'Non spécifié';
+
+    const sem1Avg = semester1.average || 0;
+    const sem2Avg = semester2.average || 0;
+    const overallAvg = overall?.average || 0;
+    const totalCredits = overall?.total_credits || 0;
+
+    let currentLevelNum = parseInt(studentLevel);
+    if (isNaN(currentLevelNum)) {
+      const match = studentLevel.match(/\d+/);
+      currentLevelNum = match ? parseInt(match[0]) : 2;
+    }
+    const nextLevel = currentLevelNum + 1;
+
+    // Get grade text from settings (weights not needed, only scale)
+    const { scale } = loadGradeSettings();
+    const gradeEntry = scale.find(r => overallAvg >= r.min && overallAvg <= r.max);
+    const gradeText = gradeEntry ? gradeEntry.label : 'Poor';
+
+    return (
+      <div className="transcript-paper">
+        <div className="watermark-text">MINESUP</div>
+        <div className="bilingual-header">
+          <div className="header-three-column">
+            <div className="header-left">
+              <div className="french-text">RÉPUBLIQUE DU CAMEROUN</div>
+              <div className="french-text">Paix - Travail - Patrie</div>
+              <div className="asterisks">***********</div>
+              <div className="french-text">MINISTÈRE DE L'ENSEIGNEMENT SUPÉRIEUR</div>
+              <div className="asterisks">***********</div>
+              <div className="french-text">Institut Supérieur Des Technologies, Des Sciences De Commerce Et D'agriculture De Bandga</div>
+            </div>
+            <div className="header-center">
+              <img src="/logo.png" alt="Logo" className="center-logo" onError={(e) => { e.target.style.display = 'none'; }} />
+              <div className="red-text-under-logo">Technology, Commercial Sciences and Agriculture School of Bandga</div>
+            </div>
+            <div className="header-right">
+              <div className="english-text">REPUBLIC OF CAMEROON</div>
+              <div className="english-text">Peace - Work - Fatherland</div>
+              <div className="asterisks">***********</div>
+              <div className="english-text">MINISTRY OF HIGHER EDUCATION</div>
+              <div className="asterisks">***********</div>
+              <div className="english-text">Higher Institute of Technology, Commercial Sciences and Agriculture of Bandga</div>
+            </div>
+          </div>
+          <div className="transcript-title-bilingual">TRANSCRIPT / RELEVÉ DE NOTES</div>
+        </div>
+
+        <div className="student-info-two-columns">
+          <div className="info-columns-container">
+            <div className="info-column-left">
+              <div className="info-field"><span className="info-label">{lbl('Nom et Prénom', 'Surname and name')}:</span><span className="info-value">{student.name}</span></div>
+              <div className="info-field"><span className="info-label">{lbl('Né(e) le', 'Born On')}:</span><span className="info-value">{studentDob}</span></div>
+              <div className="info-field"><span className="info-label">{lbl('Domaine', 'Domain')}:</span><span className="info-value">{studentDomain}</span></div>
+              <div className="info-field"><span className="info-label">{lbl('Niveau', 'Level')}:</span><span className="info-value">{studentLevel}</span></div>
+            </div>
+            <div className="info-column-right">
+              <div className="info-field"><span className="info-label">{lbl('Filière', 'Option')}:</span><span className="info-value">{studentOption}</span></div>
+              <div className="info-field"><span className="info-label">{lbl('N° Matricule', 'Registration N°')}:</span><span className="info-value">{studentRegNumber}</span></div>
+              <div className="info-field"><span className="info-label">{lbl('Année Académique', 'Academic Year')}:</span><span className="info-value">{studentYear}</span></div>
+
+              {/* NEW: Code de Préinscription — editable on screen (in
+                  case of a mistake), shown as plain text when printed. */}
+              <div className="info-field no-print" style={{ alignItems: 'center' }}>
+                <span className="info-label">{lbl('Code de Préinscription', 'Pre-registration Code')}:</span>
+                <span className="info-value" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <input
+                    type="text"
+                    value={preRegCode}
+                    onChange={e => setPreRegCode(e.target.value)}
+                    placeholder={lbl('Entrer le code', 'Enter code')}
+                    style={{
+                      fontSize: 13, padding: '4px 8px', borderRadius: 6,
+                      border: '1px solid #cbd5e1', width: 140
+                    }}
+                  />
+                  <button
+                    onClick={() => handleSavePreRegCode()}
+                    disabled={preRegSaving}
+                    style={{
+                      fontSize: 12, padding: '5px 10px', borderRadius: 6,
+                      border: 'none', background: preRegSaved ? '#16a34a' : '#1e3a8a',
+                      color: 'white', cursor: 'pointer', fontWeight: 600
+                    }}
+                  >
+                    {preRegSaving
+                      ? '...'
+                      : preRegSaved
+                        ? `✓ ${lastSaveWasUpdate ? lbl('Modifié', 'Updated') : lbl('Enregistré', 'Saved')}`
+                        : lbl('Enregistrer', 'Save')}
+                  </button>
+                </span>
+              </div>
+              {/* Print-only plain version of the same field */}
+              <div className="info-field print-only-code" style={{ display: 'none' }}>
+                <span className="info-label">{lbl('Code de Préinscription', 'Pre-registration Code')}:</span>
+                <span className="info-value">{preRegCode || '—'}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <style>{`
+          @media print {
+            .print-only-code { display: flex !important; }
+          }
+        `}</style>
+
+        <div className="table-wrapper-scroll">
+          <table className="transcript-table-bilingual">
+            <thead>
+              <tr><th>{lbl('Code','Code')}</th><th>{lbl('Intitulé','Course Title')}</th><th>{lbl('Moy/20','Avg/20')}</th><th>{lbl('Crédit','Credit')}</th><th>{lbl('Note','Grade')}</th><th>{lbl('Session','Session')}</th></tr>
+            </thead>
+            <tbody>
+              <tr className="semester-title-row"><td colSpan="6" className="semester-title-cell">{lbl('PREMIER SEMESTRE', 'FIRST SEMESTER')}</td></tr>
+              {(semester1.courses || []).map((course, idx) => (
+                <tr key={idx}>
+                  <td className="text-center">{course.course_code}</td>
+                  <td className="course-title-cell">{course.course_name}</td>
+                  <td className="text-center">{course.total_mark.toFixed(2)}</td>
+                  <td className="text-center">{course.credit}</td>
+                  <td className="text-center">{course.grade_letter}</td>
+                  <td className="text-center">{course.session}</td>
+                </tr>
+              ))}
+              <tr className="average-row"><td colSpan="2" className="text-right"><strong>{lbl('Moyenne du Semestre', 'Semester Average')}:</strong></td><td className="text-center"><strong>{sem1Avg.toFixed(2)}/20</strong></td><td colSpan="3"></td></tr>
+              <tr className="semester-title-row"><td colSpan="6" className="semester-title-cell">{lbl('DEUXIÈME SEMESTRE', 'SECOND SEMESTER')}</td></tr>
+              {(semester2.courses || []).map((course, idx) => (
+                <tr key={idx}>
+                  <td className="text-center">{course.course_code}</td>
+                  <td className="course-title-cell">{course.course_name}</td>
+                  <td className="text-center">{course.total_mark.toFixed(2)}</td>
+                  <td className="text-center">{course.credit}</td>
+                  <td className="text-center">{course.grade_letter}</td>
+                  <td className="text-center">{course.session}</td>
+                </tr>
+              ))}
+              <tr className="average-row"><td colSpan="2" className="text-right"><strong>{lbl('Moyenne du Semestre', 'Semester Average')}:</strong></td><td className="text-center"><strong>{sem2Avg.toFixed(2)}/20</strong></td><td colSpan="3"></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div className="summary-outside">
+          <div className="summary-line">{lbl('Total des Crédits', 'Total credits')}: <span className="summary-value-blue">{totalCredits}</span></div>
+          <div className="summary-line">{lbl('Moyenne Générale', 'General Average')}: <span className="summary-value-blue">{overallAvg.toFixed(2)}/20</span></div>
+          <div className="summary-line">{lbl('Mention', 'Grade')}: <span className="summary-value-blue">{gradeText}</span></div>
+          <div className="summary-line">{lbl('Décision', 'Decision')}: <span className="summary-value-blue">{overallAvg >= 10 ? `${lbl('Admis en', 'Admitted to level')} ${nextLevel}` : lbl('Échec', 'Failed')}</span></div>
+        </div>
+
+        <div className="footer-box">
+          <div className="footer-line">
+            <span className="footer-left">{lbl('Fait à Bafoussam, le', 'Bafoussam the')}</span>
+            <span className="footer-right">{lbl('Affaires Académiques', 'Academic Affairs')}</span>
+          </div>
+          <div className="institute-info">
+            <p>Higher Institute of Technology, Commercial Sciences and Agriculture of Bandga</p>
+            <p>isstecoabafoussam@yahoo.com Tel : (+237) 690468023</p>
+          </div>
+        </div>
+
+        <div className="nb-info">
+          <p>NB: Only one copy of the transcript is issued. The holder can reproduce and obtain certified copies.</p>
+          <p>NB: Il n'est délivré qu'un seul exemplaire de ce document, le titulaire peut en obtenir autant de copies conformes que nécessaire.</p>
+        </div>
+        
+        <div style={{ height: '60px', clear: 'both' }}></div>
+      </div>
+    );
+  };
+
+  if (loading) {
+    return (
+      <div className="transcript-container">
+        <div className="loading-spinner"></div>
+        <p style={{ textAlign: 'center' }}>{lbl('Chargement des relevés...', 'Loading transcripts...')}</p>
+      </div>
+    );
+  }
+
+  if (error || (!isBatchMode && !transcript) || (isBatchMode && batchTranscripts.length === 0)) {
+    return (
+      <div className="transcript-container">
+        <div className="error-message">
+          <p>{error || lbl('Aucun relevé trouvé', 'No transcript found')}</p>
+          <button onClick={() => navigate('/Grades/allgrades')}>{lbl('Retour aux Étudiants', 'Back to Students')}</button>
+        </div>
+      </div>
+    );
+  }
+
+  if (isBatchMode && batchTranscripts.length > 0) {
+    const totalPages = batchTranscripts.length;
+    
+    return (
+      <div className="transcript-container">
+        <div className="sticky-print-bar">
+          <h3>{totalPages} {lbl('Étudiant(s) Sélectionné(s)', 'Student(s) Selected')}</h3>
+          <div className="print-buttons-group">
+            <button className="print-btn batch-print-btn" onClick={handlePrint}>
+              🖨️ {lbl('IMPRIMER TOUT', 'PRINT ALL')} ({totalPages} {lbl('Pages', 'Pages')})
+            </button>
+            <button className="print-btn close-btn" onClick={handleClose}>
+              ✕ {lbl('FERMER', 'CLOSE')}
+            </button>
+          </div>
+        </div>
+        
+        <div style={{ marginTop: '20px' }}>
+          <div style={{ borderTop: '2px solid #003366', paddingTop: '15px', opacity: 0.6 }}>
+            {renderSingleTranscriptOnScreen(batchTranscripts[0])}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="transcript-container">
+      <div className="sticky-print-bar">
+        <h3>📄 {lbl('Relevé', 'Transcript')}: {transcript?.student?.name || lbl('Étudiant', 'Student')}</h3>
+        <div className="print-buttons-group">
+          <button className="print-btn" onClick={handlePrint}>
+            🖨️ {lbl('IMPRIMER', 'PRINT')}
+          </button>
+          <button className="print-btn close-btn" onClick={handleClose}>
+            ✕ {lbl('FERMER', 'CLOSE')}
+          </button>
+        </div>
+      </div>
+      {renderSingleTranscriptOnScreen(transcript)}
+    </div>
+  );
+}
+
+export default Transcript;

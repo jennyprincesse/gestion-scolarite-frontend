@@ -1,0 +1,181 @@
+/* ============================================================
+   responsive.css — Global responsive styles for entire SIMS app
+   Import this in index.css or App.css:
+   @import './responsive.css';
+   ============================================================ */
+
+/* ── Sidebar collapses on small screens ── */
+@media (max-width: 900px) {
+  .sidebar {
+    width: 60px !important;
+    overflow: hidden;
+  }
+  .nav-text, .finance, .system,
+  .logo-container img,
+  .sidebar .logo-container button span,
+  .active-filters-label { display: none !important; }
+
+  .nav-link { justify-content: center !important; padding: 12px !important; }
+  .nav-icon  { font-size: 22px; margin: 0 !important; }
+  .main-content { margin-left: 60px !important; }
+}
+
+/* ── Dashboard cards ── */
+@media (max-width: 768px) {
+  .dashboard-cards  { grid-template-columns: 1fr !important; }
+  .fees-cards       { grid-template-columns: 1fr !important; }
+  .students-cards   { grid-template-columns: 1fr !important; }
+  .teachers-cards   { grid-template-columns: 1fr !important; }
+  .courses-cards    { grid-template-columns: 1fr !important; }
+  .grades-cards     { grid-template-columns: 1fr !important; }
+  .dashboard-card   { height: auto !important; padding: 20px !important; }
+}
+
+/* ── Header / filter section ── */
+@media (max-width: 768px) {
+  .courses-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px;
+    padding: 12px 15px !important;
+  }
+  .filter-controls {
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+  .filter-select { min-width: 100% !important; width: 100% !important; }
+  .filter-group  { width: 100% !important; }
+  .active-filters { flex-wrap: wrap; }
+}
+
+/* ── Tables scroll horizontally on small screens ── */
+@media (max-width: 768px) {
+  .table-container {
+    margin: 10px 10px !important;
+    border-radius: 8px !important;
+  }
+  .table-wrapper { overflow-x: auto !important; }
+
+  th, td { padding: 8px 6px !important; font-size: 11px !important; }
+  .view-btn, .update-btn, .delete-btn, .assign-btn {
+    padding: 4px 8px !important;
+    font-size: 10px !important;
+    margin: 1px !important;
+  }
+}
+
+/* ── Registration form (addnewstudent / RegisterStudent) ── */
+@media (max-width: 768px) {
+  .registration { padding: 10px 10px 80px !important; }
+  .form-grid {
+    grid-template-columns: 1fr !important;
+    padding: 16px !important;
+    gap: 14px !important;
+  }
+  .form-full-width { grid-column: span 1 !important; }
+  .dropdown-container select { max-height: 100px !important; }
+}
+
+/* ── Fee pages ── */
+@media (max-width: 768px) {
+  .fee-page { padding: 12px 12px 80px !important; }
+  .fee-banner {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px;
+  }
+  .fee-filters {
+    flex-direction: column !important;
+    gap: 10px !important;
+    padding: 12px !important;
+  }
+  .fee-filters select { min-width: 100% !important; }
+}
+
+/* ── StudentFees page — checklist + pension side by side → stack ── */
+@media (max-width: 900px) {
+  /* The two-column grid inside StudentFees.js */
+  div[style*="grid-template-columns: 1fr 1fr"] {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+}
+
+/* ── Fee Overview table action buttons ── */
+@media (max-width: 900px) {
+  .fee-overview-table th:nth-child(8),
+  .fee-overview-table td:nth-child(8),
+  .fee-overview-table th:nth-child(9),
+  .fee-overview-table td:nth-child(9) {
+    display: none; /* hide less-important columns on small screens */
+  }
+}
+
+/* ── Update/View forms ── */
+@media (max-width: 768px) {
+  .update-container { padding: 10px !important; }
+  .update-card { padding: 16px !important; max-width: 100% !important; }
+  .update-form { padding-right: 0 !important; }
+  .form-row    { flex-direction: column !important; }
+  .button-group {
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  .button-group button { width: 100% !important; }
+}
+
+/* ── Transcript page ── */
+@media (max-width: 768px) {
+  .transcript-container { padding: 5px !important; }
+  .transcript-controls  { flex-direction: column !important; gap: 10px !important; }
+}
+
+/* ── Classranking / result summary ── */
+@media (max-width: 768px) {
+  .summary-container { padding: 10px !important; }
+  .ranking-header { flex-direction: column !important; }
+}
+
+/* ── Grade Settings ── */
+@media (max-width: 768px) {
+  .gs-container { padding: 10px 10px 80px !important; }
+  .gs-card      { max-width: 100% !important; }
+  .gs-grid      { grid-template-columns: 1fr !important; }
+}
+
+/* ── Pension Config / Manage Items — two column → one ── */
+@media (max-width: 900px) {
+  div[style*="grid-template-columns: 1fr 1fr"]:not(.form-grid) {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+}
+
+/* ── Login form ── */
+@media (max-width: 500px) {
+  .App form {
+    margin: 10px !important;
+    padding: 20px !important;
+    width: auto !important;
+  }
+}
+
+/* ── Header bar ── */
+@media (max-width: 768px) {
+  .header-container {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    padding: 8px 10px !important;
+  }
+  .search-bar { width: 100% !important; }
+  .year-selector { font-size: 12px !important; }
+}
+
+/* ── Make all buttons minimum tap target size on mobile ── */
+@media (max-width: 768px) {
+  button { min-height: 38px; }
+}
+
+/* ── No horizontal scroll on body ── */
+body { overflow-x: hidden; }
+*, *::before, *::after { box-sizing: border-box; }

@@ -1,0 +1,78 @@
+.grades { padding: 35px; }
+
+.grades-title { color: #333; margin-bottom: 20px; margin-top: 1px; font-size: 28px; }
+
+.grades-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.grades-card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 20px 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  height: 180px;
+}
+
+.grades-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,.15);
+}
+
+.card-all        { border-top: 5px solid #1abc9c; }
+.card-level      { border-top: 5px solid #3498db; }
+.card-speciality { border-top: 5px solid #9b59b6; }
+.card-add        { border-top: 5px solid #e74c3c; }
+.card-settings   { border-top: 5px solid #f39c12; }
+.card-summary    { border-top: 5px solid #2ecc71; }
+
+.card-icon { font-size: 40px; margin-bottom: 12px; margin-top: 8px; }
+
+.card-all        .card-icon { color: #1abc9c; }
+.card-level      .card-icon { color: #3498db; }
+.card-speciality .card-icon { color: #9b59b6; }
+.card-add        .card-icon { color: #e74c3c; }
+.card-settings   .card-icon { color: #f39c12; }
+.card-summary    .card-icon { color: #2ecc71; }
+
+.card-title       { font-size: 15px; font-weight: bold; margin-bottom: 6px; color: #2c3e50; }
+.card-description { color: #60a5fa; font-size: 12px; }
+
+.loading-container {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  min-height: 400px; background: white;
+  border-radius: 12px; margin: 20px;
+}
+.spinner {
+  border: 4px solid #e2e8f0;
+  border-top: 4px solid #3b82f6;
+  border-radius: 50%;
+  width: 50px; height: 50px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+@keyframes spin { 0%{transform:rotate(0deg);} 100%{transform:rotate(360deg);} }
+
+@media (max-width: 900px) { .grades-cards { grid-template-columns: repeat(2,1fr); } }
+@media (max-width: 600px) {
+  .grades-cards { grid-template-columns: 1fr; }
+  .grades-card  { height: auto; min-height: 150px; }
+}
+/* Reset card-title — no dark background box */
+.card-title {
+  background: none !important;
+  padding: 4px 0 !important;
+  border-radius: 0 !important;
+  color: #1e293b !important;
+}
+.card-description { color: #60a5fa !important; }

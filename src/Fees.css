@@ -1,0 +1,70 @@
+/* Fees.css — Fee management cards, neutral colors */
+.fees {
+  padding: 30px;
+  background-color: #f8fafc;
+  min-height: 100vh;
+}
+
+.fees-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 24px;
+}
+
+.fees-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.fees-card {
+  background: white;
+  border-radius: 14px;
+  padding: 28px 24px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  border-left: 5px solid #e2e8f0;
+}
+
+.fees-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+.card-icon {
+  font-size: 32px;
+  margin-bottom: 14px;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.card-description {
+  font-size: 13px;
+  color: #60a5fa;
+  line-height: 1.5;
+}
+
+.card-overview   { border-left-color: #0f766e; }
+.card-registration { border-left-color: #7c3aed; }
+.card-pension    { border-left-color: #d97706; }
+.card-unpaid     { border-left-color: #ef4444; }
+.card-report     { border-left-color: #0ea5e9; }
+.card-students   { border-left-color: #16a34a; }
+.card-manage     { border-left-color: #64748b; }
+
+.card-overview:hover   { border-left-color: #0f766e; background: #bfdbfe; }
+.card-registration:hover { border-left-color: #7c3aed; background: #ede9fe; }
+.card-pension:hover    { border-left-color: #d97706; background: #fef3c7; }
+.card-unpaid:hover     { border-left-color: #ef4444; background: #fee2e2; }
+.card-report:hover     { border-left-color: #0ea5e9; background: #e0f2fe; }
+.card-students:hover   { border-left-color: #16a34a; background: #dcfce7; }
+.card-manage:hover     { border-left-color: #64748b; background: #f1f5f9; }
