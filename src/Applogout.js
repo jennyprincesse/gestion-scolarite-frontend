@@ -5,7 +5,6 @@ import './Login.css';
 
 function ResetPassword() {
   const { t, lang } = useLanguage();
-  // FIX: the username is no longer free text — it's locked to whoever
   // is currently logged in (localStorage 'user'), so each person can
   // only reset their OWN password, never someone else's, and there's
   // no risk of a typo pointing the reset at the wrong account.

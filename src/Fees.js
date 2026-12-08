@@ -36,7 +36,6 @@ function Fees() {
       icon:<FaChartPie className="card-icon"/>,
       className:'card-report', path:'/fees/report'
     },
-    // FIX (item #10): the "All Students" card was removed — students are
     // now reached from the sidebar's Students entry.
     {
       // NEW (item #8)
@@ -44,7 +43,6 @@ function Fees() {
       icon:<FaCogs className="card-icon"/>,
       className:'card-manage', path:'/students/manage-academics'
     },
-    // FIX (item #14): "Speciality Codes" card removed — Manage
     // Academics (above) already covers renaming a speciality's name
     // and code, making this separate card redundant here.
   ];

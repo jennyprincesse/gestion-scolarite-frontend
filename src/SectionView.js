@@ -89,7 +89,6 @@ function SectionView() {
     { key:'courses',  icon:'📚', label: lbl('Cours','Courses') },
     { key:'teachers', icon:'👨‍🏫', label: lbl('Enseignants','Teachers') },
     { key:'grades',   icon:'📝', label: lbl('Notes','Grades') },
-    // FIX (item #18): icon removed in front of "Fees" specifically.
     { key:'fees',     icon:'', label: lbl('Frais','Fees') },
   ];
   // Fees manager → only the Fees tab. Academic manager → everything

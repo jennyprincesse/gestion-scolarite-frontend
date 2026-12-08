@@ -35,7 +35,6 @@ function UpdateTeacher() {
       .catch(() => {});
   }, [currentYear]);
 
-  // FIX (bug #16): pre-select the teacher's currently assigned course, if
   // any — previously the dropdown always opened blank even though
   // orig.courses clearly carries the teacher's current course(s), making
   // it look like that information was lost.

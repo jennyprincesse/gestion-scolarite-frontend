@@ -122,19 +122,16 @@ function AllStudents() {
       const data = await response.json();
       if (data.success) {
         alert(t('studentDeleted'));
-        // FIX: was fetchStudents() with no args, which dropped the
         // current speciality/level filter and reloaded the unfiltered
         // list after every delete.
         fetchStudents(selectedSpeciality, selectedLevel);
       } else {
-        // FIX: surface the real backend reason instead of a generic
         // message, now that the backend (Views_Student.py) reports why.
         alert(data.error ? `${t('errorDeleting')} ${t('students')}: ${data.error}` : `${t('errorDeleting')} ${t('students')}`);
       }
     } catch { alert('Error connecting to server'); }
   };
 
-  // FIX (item #3): active-filter badges showed the raw numeric IDs
   // (selectedSpeciality / selectedLevel) instead of the names actually
   // shown in the table — look the names up from the loaded lists.
   const selectedSpecialityName = specialities.find(s => String(s.id) === String(selectedSpeciality))?.name || selectedSpeciality;

@@ -29,7 +29,6 @@ function AllCourses() {
     return () => window.removeEventListener('academicYearChanged', handleYearChange);
   }, []);
 
-  // FIX: was '/api/Courses/specialities-dropdown/' — a Courses-only endpoint
   // that could return a different list than Students/Teachers/Grades/Fees.
   // Now uses the single shared master endpoint, same as every other module.
   const fetchSpecialities = useCallback(async () => {
@@ -73,7 +72,6 @@ function AllCourses() {
       setFilteredCourses([]); setCourses([]); return;
     }
     const yearVal = selectedYear ? selectedYear.split('-')[0] : '';
-    // FIX: was '/api/Courses/levels-dropdown/' — Courses-only endpoint.
     // Now uses the shared master endpoint, same as every other module.
     fetch(`http://localhost:8000/api/Register/master/levels/?speciality_id=${selectedSpeciality}${yearVal ? `&year=${yearVal}` : ''}`)
       .then(r => r.json())

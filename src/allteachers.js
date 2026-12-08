@@ -31,7 +31,6 @@ function AllTeachers() {
     return () => window.removeEventListener('academicYearChanged', handleYearChange);
   }, []);
 
-  // FIX (bug #4): now uses the shared master endpoint, same as every other
   // module, instead of its own '/api/Teachers/specialities/' endpoint.
   const fetchSpecialities = useCallback(async () => {
     try {
@@ -49,7 +48,6 @@ function AllTeachers() {
     } catch (error) { console.error('Error fetching specialities:', error); }
   }, []);
 
-  // FIX (bug #7): unified on http://localhost:8000 (was http://127.0.0.1:8000)
   const fetchAllTeachers = useCallback(async (specId = '', levelId = '') => {
     setLoading(true); setError('');
     try {
@@ -109,7 +107,6 @@ function AllTeachers() {
   const handleView = (teacher) => navigate(`/Teachers/view/${teacher.id}`, { state: { teacher } });
   const handleUpdate = (teacher) => navigate(`/Teachers/update/${teacher.id}`, { state: { teacher } });
 
-  // FIX (bug #7): unified URL host
   const handleDelete = async (id) => {
     if (!window.confirm(t('confirmDeleteTeacher'))) return;
     try {
@@ -124,7 +121,6 @@ function AllTeachers() {
     } catch { alert('Error deleting teacher'); }
   };
 
-  // FIX (bug #6): the backend now returns speciality_id/level_id per course
   // (see Views_Teacher.py). We compare IDs as strings on both sides instead
   // of comparing course.speciality/course.level (NAMES) to
   // selectedSpeciality/selectedLevel (IDs), which could never match.
@@ -140,7 +136,6 @@ function AllTeachers() {
     return courses;
   };
 
-  // FIX: previously every teacher in `filteredTeachers` was shown
   // regardless of whether any of their courses actually matched the
   // selected speciality/level — a teacher with zero matching courses
   // still appeared with "No courses assigned" in those columns, which is

@@ -1,5 +1,4 @@
 // gradespeciality.js — bilingual
-// FIX (item #6, Average column removed as requested): same restructuring as gradelevel.js — one row per
 // student instead of one per (student, course) grade, so it matches
 // allgrades.js's presentation and supports batch print.
 import React, { useState, useEffect, useCallback } from 'react';

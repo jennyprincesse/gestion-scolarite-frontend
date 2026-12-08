@@ -1,6 +1,4 @@
 // StudentFees.js — v5
-// Fix 1: After registration redirect → shows checklist + pension balance (not pension config)
-// Fix 2: When no pension configured → show "set pension" form inline (not redirect to config page)
 import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useLanguage } from './LanguageContext';
@@ -174,7 +172,6 @@ function StudentFees() {
   const printReceipt = (payment) => {
     const student = checklist?.student || pension?.student;
 
-    // FIX (#1): include every payment made up to and including this one
     // (sorted by date, then by payment_id as a tiebreaker), so reprinting
     // an OLDER receipt never shows payments made after it, and its
     // "total paid" / "remaining balance" are FROZEN as they were at that
@@ -195,8 +192,6 @@ function StudentFees() {
     );
     const remainingAsOfThisReceipt = Math.max(0, totalPension - totalPaidAsOfThisReceipt);
 
-    // FIX (#2): items brought for registration must appear on the receipt.
-    // Bug was `checklist?.items` — the actual field returned by the
     // checklist endpoint is `checklist.checklist` (see fetchAll above).
     // Cumulative: a receipt only shows items brought ON OR BEFORE its own
     // payment date, so an earlier receipt never shows items brought later,

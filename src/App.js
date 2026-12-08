@@ -87,7 +87,6 @@ function roleHome(role) {
 }
 
 function RequireRole({ allowed, children }) {
-  // FIX: role comes straight from the `admin` table's ROLE column with
   // no normalization (see views.py's login) — if it is ever stored as
   // "Fees" or "fees" instead of exactly "FEES", every plain === /
   // .includes() check here used to fail silently and just navigate the

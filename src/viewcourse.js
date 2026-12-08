@@ -41,14 +41,12 @@ function ViewCourse() {
   const fetchAssignedTeacher = useCallback(async () => {
     if (!id) return;
     try {
-      // FIX (item #13): was reading from localStorage, which survives
       // closing the app entirely and could hold a stale year from an
       // earlier session — switched to sessionStorage everywhere else
       // in the app for the same reason.
       const yr = (sessionStorage.getItem('selectedAcademicYear') || '').split('-')[0];
       const response = await fetch(`http://localhost:8000/api/Teachers/allteachers/?course_id=${id}&year=${yr}`);
       const data = await response.json();
-      // FIX (item #2): the backend now filters by course_id itself, but
       // this client-side check is kept as a safety net — find the
       // teacher who ACTUALLY has this course_id in their courses list,
       // instead of blindly trusting teachers[0], which is what caused

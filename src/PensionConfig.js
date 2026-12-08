@@ -142,7 +142,6 @@ function PensionConfig() {
   };
 
   // ADD form — levels depend on speciality
-  // FIX (bug #8): was calling `${BASE}/levels/` (i.e. /api/Fees/levels/),
   // a Fees-specific endpoint that filtered levels down to only those
   // already used in `register` for that speciality — so a brand-new
   // speciality showed an empty level dropdown. Now uses the shared master
@@ -156,7 +155,6 @@ function PensionConfig() {
   }, [form.speciality_id, yearId]);
 
   // EDIT inline — levels depend on edit speciality
-  // FIX (bug #8): same fix as the ADD form above — use the shared master
   // endpoint instead of the Fees-specific '/levels/' endpoint.
   useEffect(() => {
     if (!editSpecialityId) { setEditLevels([]); return; }

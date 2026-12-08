@@ -962,7 +962,6 @@ const translations = {
 export const LanguageContext = createContext();
 
 export function LanguageProvider({ children }) {
-  // FIX (item #12 — login page opened in English by default): this
   // read from localStorage, which survives fully closing and reopening
   // the app. So whatever language was picked in an earlier session —
   // even by accident, or while testing — kept coming back as the

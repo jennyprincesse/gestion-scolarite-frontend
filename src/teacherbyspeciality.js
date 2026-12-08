@@ -1,5 +1,4 @@
 // teacherbyspeciality.js — Teachers by Speciality — bilingual
-// FIX (bug #14 / #2): was fetching specialities from the old Teachers-only
 // endpoint and comparing course.speciality (a NAME) to selectedSpeciality
 // (also a NAME, but from a different, non-master source) — any mismatch
 // in exact casing/spacing between the two name sources meant courses that
@@ -36,7 +35,6 @@ function TeacherBySpeciality() {
     return () => window.removeEventListener('academicYearChanged', handleYearChange);
   }, []);
 
-  // FIX: was 'http://127.0.0.1:8000/api/Teachers/specialities/' — a
   // Teachers-only endpoint, inconsistent host too. Now uses the shared
   // master endpoint, same as every other module.
   const fetchSpecialities = useCallback(async () => {
@@ -76,7 +74,6 @@ function TeacherBySpeciality() {
     } catch { alert('Error'); }
   };
 
-  // FIX: compares course.speciality_id (a real ID, added to the backend
   // response earlier) to selectedSpeciality (also an ID, from the master
   // dropdown) instead of comparing two differently-sourced NAME strings.
   const getFilteredCourses = (teacher) => {

@@ -23,10 +23,8 @@ function CoursesBySpeciality() {
     return () => window.removeEventListener('academicYearChanged', h);
   }, []);
 
-  // FIX (item #1): back to a single Speciality filter — matches
   // Student by Speciality (speciality only). Both filters together
   // belong only on "All Courses".
-  // FIX (previously): used '/api/Courses/specialities-dropdown/', a
   // Courses-only endpoint that could return a different list than
   // every other module. Now uses the shared master endpoint.
   const fetchSpecialities = useCallback(async () => {
@@ -65,7 +63,6 @@ function CoursesBySpeciality() {
   const handleUpdate = (course) => navigate(`/courses/update/${course.id}`, { state: { course } });
 
   const handleDelete = async (course) => {
-    // FIX (item #4): see the identical note in coursesbylevel.js — a
     // trunk/common course can appear more than once here too (once per
     // level it's taught in within this speciality), and deleting it
     // removes it everywhere, not just this row.

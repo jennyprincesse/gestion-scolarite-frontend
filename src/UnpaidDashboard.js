@@ -46,7 +46,6 @@ function UnpaidDashboard() {
   }, [selectedYear]);
 
   // Specialities
-  // FIX: was `${BASE}/specialities/?year_id=...` — a Fees-only endpoint.
   // Specialities are a global shared catalog (not year-scoped), so this
   // now uses the master endpoint like every other module, and drops the
   // year_id param (master ignores it, and specialities/levels don't
@@ -66,7 +65,6 @@ function UnpaidDashboard() {
       if (!isFirstLevelLoad.current) setSelectedLevel('');
       return;
     }
-    // FIX: was `${BASE}/levels/?speciality_id=...&year_id=...` — the same
     // Fees-only endpoint fixed earlier in PensionConfig.js/updatestudent.js.
     // Now uses the shared master endpoint.
     fetch(`http://localhost:8000/api/Register/master/levels/?speciality_id=${selectedSpeciality}`)

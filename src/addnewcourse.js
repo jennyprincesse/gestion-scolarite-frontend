@@ -60,7 +60,6 @@ function AddCourses() {
   
   const [levelSearch, setLevelSearch] = useState('');
   const [specialitySearch, setSpecialitySearch] = useState('');
-  // FIX (item #10): when picking an EXISTING speciality that has no
   // code yet, addnewcourse.js had no way at all to enter one — this
   // now mirrors RegisterStudent.js's behavior (fetch the current code,
   // show an editable field only when it's missing, and require it
@@ -92,7 +91,6 @@ function AddCourses() {
 
   const fetchLevels = useCallback(async () => {
     try {
-      // FIX: was '/api/Courses/levels-dropdown/' — a Courses-only
       // endpoint, inconsistent with Student/Teacher/Grade/Fee.
       const response = await fetch('http://localhost:8000/api/Register/master/levels/');
       const data = await response.json();
@@ -116,7 +114,6 @@ function AddCourses() {
 
   const fetchSpecialities = useCallback(async () => {
     try {
-      // FIX: was '/api/Courses/specialities-dropdown/' — same issue as levels.
       const response = await fetch('http://localhost:8000/api/Register/master/specialities/');
       const data = await response.json();
       if (data.success) {
@@ -225,7 +222,6 @@ function AddCourses() {
       const speciality = specialities.find(s => s.id === parseInt(specialityId));
       setFormData(prev => ({ ...prev, speciality_id: specialityId }));
       setSpecialitySearch(speciality ? speciality.name : '');
-      // FIX (item #10): check whether this speciality already has a
       // code; if not, an editable field appears below so one can be
       // entered before the course is created.
       setSpecialityCodeInput('');
@@ -284,7 +280,6 @@ function AddCourses() {
       return;
     }
 
-    // FIX (bug #5): a level must be numeric only (e.g. "1", "2", "3"),
     // never letters.
     if (!/^\d+$/.test(newLevel.trim())) {
       alert(lbl('Le niveau doit être un nombre (ex: 1, 2, 3) — les lettres ne sont pas autorisées.', 'Level must be a number (e.g. 1, 2, 3) — letters are not allowed.'));
@@ -311,7 +306,6 @@ function AddCourses() {
       return;
     }
 
-    // FIX (bug #7): a speciality code is now required whenever a new
     // speciality is created — without one, matricule generation later has
     // no code to use (it silently falls back to "XX").
     if (!newSpecialityCode.trim()) {
@@ -345,7 +339,6 @@ function AddCourses() {
       return;
     }
 
-    // FIX (bug #9): a semester must be numeric only (e.g. "1", "2"),
     // never letters.
     if (!/^\d+$/.test(newSemester.trim())) {
       alert(lbl('Le semestre doit être un nombre (ex: 1, 2) — les lettres ne sont pas autorisées.', 'Semester must be a number (e.g. 1, 2) — letters are not allowed.'));
@@ -370,7 +363,6 @@ function AddCourses() {
   // instead of "1") instead of creating a duplicate that would sit
   // unused. Updates the ONE existing row every course already points
   // to, so it's corrected everywhere immediately.
-  // FIX (item #0.3 — warnings never bilingual): translate the known,
   // finite set of hardcoded-English backend error messages so a French
   // user actually sees French when the backend (not this form's own
   // validation) is what rejects something.
@@ -499,7 +491,6 @@ function AddCourses() {
       return;
     }
 
-    // FIX (item #10): block submission if the chosen existing speciality
     // has no code and none was entered here — same rule as
     // RegisterStudent.js, since a codeless speciality breaks matricule
     // generation for every student registered under it later.
@@ -552,10 +543,8 @@ function AddCourses() {
       const courseData = await courseResponse.json();
 
       if (courseData.success) {
-        // FIX (item #7): remove the "(💰 amount F)" parenthetical
         // entirely — not important, and it carried an icon the person
         // asked to have removed.
-        // FIX: the backend (/api/Courses/add/) already assigns the
         // teacher during course creation itself when teacher_id is
         // included in the payload (which it always is here, via
         // `...formData`). This function used to ALSO call a separate
@@ -576,7 +565,6 @@ function AddCourses() {
           });
         }
 
-        // FIX (item #7): redirect to the new course's View page instead
         // of just resetting the form and staying here, so it can
         // actually be reviewed right after creation.
         const newCourseId = courseData.course_id;

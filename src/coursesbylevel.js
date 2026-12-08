@@ -23,7 +23,6 @@ function CoursesByLevel() {
     return () => window.removeEventListener('academicYearChanged', h);
   }, []);
 
-  // FIX (item #1): back to a single Level filter here — matching how
   // Student by Level works (level only) and Student by Speciality
   // works (speciality only). Both speciality AND level together belong
   // only on the "All Courses" page.
@@ -56,7 +55,6 @@ function CoursesByLevel() {
   const handleUpdate = (course) => navigate(`/courses/update/${course.id}`, { state: { course } });
 
   const handleDelete = async (course) => {
-    // FIX (item #4): a "trunk"/common course can be linked to several
     // specialities at once, so it can show up more than once in this
     // level's list (once per linked speciality) even though it's really
     // ONE course record. Deleting it removes it everywhere it's linked
@@ -74,7 +72,6 @@ function CoursesByLevel() {
       const data = await res.json();
       if (data.success) {
         alert(t('courseDeleted'));
-        // FIX (item #4, continued): refresh the LEVEL dropdown too, not
         // just this level's course list — otherwise the level picker
         // kept showing a stale course count after a delete.
         fetchLevels();

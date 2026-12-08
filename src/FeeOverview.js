@@ -39,7 +39,6 @@ function FeeOverview() {
       .then(r => r.json())
       .then(d => {
         if (d.success && d.years) {
-          // FIX: the backend (get_academic_years) always returns
           // raw_year — matching on it directly. The previous version
           // tried several other field-name guesses and, if none matched,
           // fell back to using the YEAR VALUE ITSELF (e.g. "2025") as the
@@ -276,7 +275,6 @@ function FeeOverview() {
                 <tr>
                   {['#', t('studentName'), t('regNumber'), t('speciality'), t('level'),
                     t('registration'),
-                    // FIX (item #18): icon removed from "Pension Total" header.
                     t('pensionTotal'),
                     `✅ ${t('pensionPaid')}`,
                     `⏳ ${t('remaining')}`,

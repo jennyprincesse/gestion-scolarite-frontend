@@ -1,5 +1,4 @@
 // teacherbyevel.js (TeacherByLevel) — bilingual
-// FIX (bug #14): was calling '/api/Teachers/by-level/<id>/', a legacy
 // endpoint whose response never includes a `courses` array at all — so
 // every teacher fell into the "no courses assigned" branch below,
 // regardless of whether they actually had courses. Now uses the exact
@@ -36,7 +35,6 @@ function TeacherByLevel() {
     return () => window.removeEventListener('academicYearChanged', handleYearChange);
   }, []);
 
-  // FIX: was 'http://127.0.0.1:8000/api/Teachers/levels/' — inconsistent
   // host, and a Teachers-only endpoint. Now uses the shared master
   // endpoint, same as every other module.
   const fetchLevels = useCallback(async () => {
@@ -47,7 +45,6 @@ function TeacherByLevel() {
     } catch { setError(t('errorLoading') + ' ' + t('levelsPlural').toLowerCase()); }
   }, []);
 
-  // FIX: was 'http://127.0.0.1:8000/api/Teachers/by-level/<id>/' (broken —
   // see file header comment). Now fetches ALL teachers with their full
   // course list from the same endpoint allteachers.js uses.
   const fetchAllTeachers = useCallback(async () => {
@@ -66,7 +63,6 @@ function TeacherByLevel() {
   useEffect(() => { fetchLevels(); }, [fetchLevels]);
   useEffect(() => { fetchAllTeachers(); }, [fetchAllTeachers]);
 
-  // FIX: filters courses by level_id (a real ID, added to the backend
   // response earlier) instead of relying on a courses array that never
   // existed in the old endpoint's response.
   const getFilteredCoursesForTeacher = (teacher) => {

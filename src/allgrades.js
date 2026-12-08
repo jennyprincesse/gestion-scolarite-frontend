@@ -31,7 +31,6 @@ function AllGrades() {
     return () => window.removeEventListener('academicYearChanged', h);
   }, []);
 
-  // FIX (bug #5): now uses the shared master endpoint instead of
   // '/api/Grades/specialities-list/'. FIX (bug #7): unified on
   // http://localhost:8000 (was http://127.0.0.1:8000).
   const fetchSpecialities = useCallback(async () => {
@@ -60,12 +59,10 @@ function AllGrades() {
     setSelectedLevel('');
   }, [selectedSpeciality]);
 
-  // FIX (bug #7): unified URL host
   const fetchStudents = useCallback(async () => {
     if (!selectedSpeciality) { setStudents([]); return; }
     setLoading(true); setError('');
     try {
-      // FIX (item #6): graded_only=1 → only students who have marks in the
       // selected year, so a student whose marks were all deleted disappears
       // from this list exactly like on Grades by Level / Speciality.
       let url = `http://localhost:8000/api/Students/allstudents/?_=${Date.now()}&graded_only=1`;
@@ -84,7 +81,6 @@ function AllGrades() {
 
   useEffect(() => { fetchStudents(); }, [fetchStudents]);
 
-  // FIX: select-all now uses array of IDs, not a Set
   const allSelected = students.length > 0 && selectedStudents.length === students.length;
   const handleSelectAll = () => {
     if (allSelected) {

@@ -13,7 +13,6 @@ function UpdateCourse() {
   const lbl = (fr, en) => lang === 'fr' ? fr : en;
 
   const initialCourse = location.state?.course;
-  // FIX (item #3 — asks to re-enter everything): this form relied
   // ENTIRELY on location.state.course, unlike viewcourse.js which
   // fetches fresh data. If that state is ever missing — a page
   // refresh, arriving via a bookmarked/typed URL, or any navigation
@@ -133,7 +132,6 @@ function UpdateCourse() {
     }
   }, [originalCourse]);
 
-  // FIX (items #3/#4 — root cause of "wipes the speciality" and "all
   // fields required"): this used to guard with a one-shot ref
   // (didInitSpecLevel.current = true, set unconditionally the first
   // time this ran). If the specialities/levels master lists happened
@@ -196,7 +194,6 @@ function UpdateCourse() {
     setFormData(p => ({ ...p, [field]: val }));
   };
 
-  // FIX (item #8 — Semester couldn't be updated, only added): the
   // backend resolves `semester` by matching its NAME text
   // (_get_or_create_semester does `WHERE SEMESTER_NUM = <value>`, not
   // an ID lookup) — but handleSelect above sends the semester's numeric
@@ -323,7 +320,6 @@ function UpdateCourse() {
     }
   };
 
-  // FIX (item #0.3 — warnings never bilingual): several backend error
   // messages (Views_Register.py / views_courses.py) are hardcoded in
   // English text and shown as-is, regardless of the app's language.
   // Translating the known, finite set of messages here means a French

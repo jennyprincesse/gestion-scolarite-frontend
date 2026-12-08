@@ -7,7 +7,6 @@ import './Classresultsummary.css';
 function ClassResultSummary() {
   const { t, lang } = useLanguage();
   const navigate = useNavigate();
-  // FIX (item #14 — slow printing): preload/decode the logo as soon as
   // the page mounts instead of leaving the browser to fetch+decode it
   // the moment window.print() is called, which is what made the print
   // dialog feel slow to open.
@@ -87,7 +86,6 @@ function ClassResultSummary() {
     return '#dc2626';
   };
 
-  // FIX (item #13 — print file name): document.title becomes the default
   // "Save as" file name when printing to PDF. Set it in the right
   // language right before printing, restore it afterward.
   const originalTitleRef = useRef(document.title);

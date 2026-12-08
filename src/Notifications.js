@@ -5,7 +5,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useLanguage } from './LanguageContext';
 
-// FIX (item #8 — language mixing): entity_label/details coming from the
 // backend are now just raw values (a name, a matricule, a mark) — never
 // pre-written sentences. The actual bilingual sentence is assembled
 // here, per entity_type and action, so it's always fully in the
@@ -102,7 +101,6 @@ function Notifications() {
 
   // NEW (item #14): delete one notification, or delete them all.
   const deleteNotification = async (id) => {
-    // FIX (item #11): ask first, and only delete if the answer is yes.
     if (!window.confirm(lbl(
       'Voulez-vous vraiment supprimer cette notification ?',
       'Do you really want to delete this notification?'
@@ -129,7 +127,6 @@ function Notifications() {
   const unreadTotal = notifications.filter(n => !n.is_read).length;
 
   // Build the full, always-bilingual sentence for one notification.
-  // FIX (item #13, more precise): payment/pension/item amounts and
   // status are now folded directly into this one sentence instead of
   // being split into a separate de-emphasized "Details" line — so the
   // whole notification is clear from a single read.

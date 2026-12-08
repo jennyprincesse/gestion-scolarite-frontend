@@ -1,5 +1,4 @@
 // gradelevel.js — bilingual
-// FIX (item #6, Average column removed as requested): restructured to be STUDENT-centric — one row per
 // student, exactly like allgrades.js — instead of one row per
 // (student, course) grade pair, which repeated the same student across
 // many rows and made batch printing/selection impossible here. The

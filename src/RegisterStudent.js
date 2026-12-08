@@ -43,7 +43,6 @@ function RegisterStudent() {
   // NEW: list of domains already used, so the field behaves like a
   // dropdown-you-can-also-type-into (native <datalist>).
   const [existingDomains, setExistingDomains] = useState([]);
-  // FIX (item #15): Domain is now a real dropdown (select from existing
   // or add a new one), same pattern as Speciality/Level, instead of a
   // free-text input with a barely-visible datalist suggestion.
   const [showNewDomainModal, setShowNewDomainModal] = useState(false);
@@ -74,7 +73,6 @@ function RegisterStudent() {
   // Fetch specialities
   const fetchSpecialities = useCallback(async () => {
     try {
-      // FIX: was '/api/Students/specialities-dropdown/' — Students-only
       // endpoint, inconsistent with the other modules. Now uses the
       // shared master endpoint.
       const res  = await fetch('http://localhost:8000/api/Register/master/specialities/');
@@ -92,7 +90,6 @@ function RegisterStudent() {
 
   const fetchAllLevels = useCallback(async () => {
     try {
-      // FIX: was '/api/Students/levels-dropdown/' — same issue as above.
       const res  = await fetch('http://localhost:8000/api/Register/master/levels/');
       const data = await res.json();
       if (data.success) {
@@ -124,7 +121,6 @@ function RegisterStudent() {
 
   useEffect(() => { fetchSpecialities(); fetchAllLevels(); fetchDomains(); }, [fetchSpecialities, fetchAllLevels, fetchDomains]);
 
-  // FIX (#5): as soon as first name, last name and DOB are all filled,
   // check if this student already exists and show a status badge
   // (red/blinking = last year not complete, green = complete). This is
   // purely informational — it never blocks registration either way.
@@ -157,7 +153,6 @@ function RegisterStudent() {
       .catch(() => setLevels(allLevels));
 
     // Fetch existing code for this speciality
-    // FIX: URL had a stray hyphen ('speciality-code') that doesn't match
     // the actual registered route ('specialitycode', no hyphen — see
     // urls_register.py). Was silently 404ing.
     fetch(`http://localhost:8000/api/Register/specialitycode/${formData.speciality_id}/`)
@@ -239,7 +234,6 @@ function RegisterStudent() {
     if (!formData.speciality_id || !formData.level_id) {
       setMessage({ text: `❌ ${t('selectSpecialityLevel')}`, type: 'error' }); return;
     }
-    // FIX (item #10): if the selected speciality is an EXISTING one
     // that has no code saved yet, force the code to be entered now —
     // creating the student without it would leave the speciality
     // permanently without a code, breaking matricule generation later.

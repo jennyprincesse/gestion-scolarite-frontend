@@ -16,7 +16,6 @@ function ManageSpecialityCodes() {
   const [loading, setLoading]           = useState(true);
 
   useEffect(() => {
-    // FIX: was '/api/Grades/specialities-list/' — a Grades-only endpoint,
     // inconsistent with every other module. Now uses the shared master
     // endpoint.
     fetch('http://localhost:8000/api/Register/master/specialities/')
@@ -26,7 +25,6 @@ function ManageSpecialityCodes() {
           setSpecialities(d.specialities);
           // fetch existing codes
           d.specialities.forEach(s => {
-            // FIX: URL had a stray hyphen ('speciality-code') that doesn't
             // match the actual registered route ('specialitycode', no
             // hyphen — see urls_register.py). This was silently 404ing,
             // so existing codes never loaded on this page.
@@ -65,7 +63,6 @@ function ManageSpecialityCodes() {
     if (!code) { setMsg(p => ({ ...p, [specId]: '❌ Code required' })); return; }
     setSaving(p => ({ ...p, [specId]: true }));
     try {
-      // FIX: same 'speciality-code' -> 'specialitycode' typo as above —
       // this was the actual reason saving a code (and therefore
       // regenerating matricules) never worked.
       const res  = await fetch(`http://localhost:8000/api/Register/specialitycode/update/${specId}/`, {

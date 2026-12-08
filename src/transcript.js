@@ -53,7 +53,6 @@ function Transcript() {
 
   const fetchTranscript = useCallback(async (studentId, studentName) => {
     try {
-      // FIX (item #8 — "batch print stopped working"): my earlier
       // cache-buster fix put "?_=..." first and then this code appended
       // "?year=..." with a SECOND "?" instead of "&", producing a
       // malformed URL like ".../transcript/5/?_=123?year=2025". That
@@ -128,7 +127,6 @@ function Transcript() {
   //  second, hand-written copy of this design used only by batch print.)
 
   const handleBatchPrintDirect = async () => {
-    // FIX: the code is now REQUIRED for every single selected student —
     // not just asked-but-skippable. We collect and SAVE each one first,
     // confirming the save succeeded, and only open the print window
     // once every single transcript's code is confirmed registered. If
@@ -186,7 +184,6 @@ function Transcript() {
       }
     }
 
-    // FIX (item #4 — batch print looked different from single print):
     // single print calls window.print() on THIS page (React markup +
     // transcript.css), while batch used to build a separate HTML document
     // in a pop-up with its own hand-written CSS — two different designs,
@@ -236,7 +233,6 @@ function Transcript() {
     if (isBatchMode) {
       handleBatchPrintDirect();
     } else {
-      // FIX: the code is now REQUIRED to print — an empty value is no
       // longer accepted. The prompt keeps re-asking until a non-empty
       // code is given; if the person cancels, printing is aborted
       // entirely (no page is sent to the printer).
@@ -255,7 +251,6 @@ function Transcript() {
         }
       }
       entered = entered.trim();
-      // FIX: setPreRegCode() alone only *schedules* a re-render — if
       // window.print() runs right after, it can capture the OLD screen
       // (still showing the previous/blank code), which is exactly why
       // the code only appeared correctly on a second print attempt.

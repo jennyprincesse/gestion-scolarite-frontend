@@ -56,7 +56,6 @@ function AddGrades() {
   }, []);
 
   // Fetch Specialities for filter
-  // FIX (#3): was '/api/Grades/specialities-list/' — a Grades-only
   // endpoint. Now uses the shared master endpoint, same as every other
   // module (Student, Course, Teacher, Fee, Section).
   const fetchSpecialities = useCallback(async () => {
@@ -72,7 +71,6 @@ function AddGrades() {
   }, []);
 
   // Fetch Levels based on selected Speciality
-  // FIX (#3): was '/api/Grades/levels/by-speciality/' — same issue.
   const fetchLevelsBySpeciality = useCallback(async () => {
     if (!selectedSpeciality) {
       setLevels([]);

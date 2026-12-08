@@ -38,7 +38,6 @@ function FeeReceipt() {
       <div style={{ padding: 40, textAlign: 'center' }}>
         <p style={{ color: '#dc2626', fontSize: 16, marginBottom: 20 }}>{error}</p>
         <button onClick={() => {
-          // FIX: this page always opens in a brand-new tab/window
           // (window.open from StudentFees.js), which has no browser
           // history to go back to — navigate(-1) silently did nothing.
           // Closing the tab is the correct "go back" here; if for some
@@ -86,7 +85,6 @@ function FeeReceipt() {
           🖨️ {lbl('Imprimer', 'Print')}
         </button>
         <button onClick={() => {
-          // FIX: this page always opens in a brand-new tab/window
           // (window.open from StudentFees.js), which has no browser
           // history to go back to — navigate(-1) silently did nothing.
           // Closing the tab is the correct "go back" here; if for some

@@ -13,7 +13,6 @@ function UpdateStudent() {
   const lbl = (fr, en) => lang === 'fr' ? fr : en;
 
   const initialStudent = location.state?.student;
-  // FIX (bug #9 root cause): the row handed over from allstudents.js /
   // studentbylevel.js / studentsbyspeciality.js never carried DOMAIN,
   // SPECIALITY_ID, LEVEL_ID or SPECIALITY_CODE — only display names. That
   // made this form guess those values by matching names client-side
@@ -32,7 +31,6 @@ function UpdateStudent() {
     dob:          initialStudent?.dob || '',
     contact:      String(initialStudent?.contact || ''),
     last_diploma: initialStudent?.last_diploma || '',
-    // FIX (item #1/#2 — dropdown restored): Speciality/Level are a
     // dropdown of existing entries + an "Add New" button/modal below it
     // for creating one that doesn't exist yet — matching the original
     // UI, and removing the free-text "type to rename" ambiguity that
@@ -58,7 +56,6 @@ function UpdateStudent() {
   const [existingCode, setExistingCode]               = useState('');
   const [yearId, setYearId]                           = useState('');
   const [selectedYear, setSelectedYear]               = useState('');
-  // FIX: needed to know the CURRENT speciality/level id (not just the
   // name) so a rename call targets the right row, and so we can tell
   // "unchanged" apart from "needs to be created/renamed/reassigned".
   const [currentSpecialityId, setCurrentSpecialityId] = useState(null);
@@ -79,7 +76,6 @@ function UpdateStudent() {
   // immediately selectable).
   const [showNewDomainModal, setShowNewDomainModal] = useState(false);
   const [newDomainName, setNewDomainName] = useState('');
-  // FIX (item #15): rename the current domain in place, for every
   // student sharing this speciality+level — same idea as fixing a
   // course's Semester, since a domain isn't personal to one student.
   const [showRenameDomainModal, setShowRenameDomainModal] = useState(false);
@@ -114,7 +110,6 @@ function UpdateStudent() {
     }
   };
 
-  // FIX (bug #9 root cause): fetch the authoritative record for this
   // student directly from the backend as soon as the page opens, instead
   // of relying only on the thin row passed via navigation state. This is
   // what actually carries the real YEAR_ID, DOMAIN, SPECIALITY_ID,
@@ -162,7 +157,6 @@ function UpdateStudent() {
     return () => window.removeEventListener('academicYearChanged', h);
   }, []);
 
-  // FIX (bug #9 root cause continued): this used to unconditionally
   // overwrite yearId by matching the CURRENTLY selected header year —
   // which is not necessarily the year of the registration actually being
   // edited. It now only acts as a fallback for the rare case where the
@@ -182,7 +176,6 @@ function UpdateStudent() {
       }).catch(() => {});
   }, [selectedYear, yearId]);
 
-  // FIX: was '/api/Students/specialities-dropdown/' — a Students-only
   // endpoint that could return a different list than Course/Teacher/
   // Grade/Fee. Now uses the single shared master endpoint. Kept only to
   // power the <datalist> suggestions on the plain text fields below.
@@ -201,7 +194,6 @@ function UpdateStudent() {
     } catch {}
   }, []);
 
-  // FIX: was '/api/Students/levels-dropdown/' — Students-only endpoint.
   const fetchAllLevels = useCallback(async () => {
     try {
       const res  = await fetch('http://localhost:8000/api/Register/master/levels/');
@@ -242,7 +234,6 @@ function UpdateStudent() {
     setContactError(val.length > 0 && val.length !== 9 ? lbl('9 chiffres exactement requis', 'Exactly 9 digits required') : '');
   };
 
-  // FIX (item #2 continued): resolve the Speciality field into a real
   // ID. With the dropdown restored, this is now unambiguous: either the
   // dropdown was used (id_selected set), the "+ Add New" modal was used
   // (which also sets id_selected once the new row is created), or
@@ -331,7 +322,6 @@ function UpdateStudent() {
     try {
       const studentId = id || originalStudent?.id;
 
-      // FIX (item #2): resolve Speciality/Level through the real,
       // already-existing Register endpoints FIRST (rename/create/pick),
       // then send only the resolved IDs to update_student — which now
       // just does the register FK update, the same way it always did
@@ -484,7 +474,6 @@ function UpdateStudent() {
                 const id = e.target.value;
                 const found = specialities.find(s => String(s.id) === id);
                 setFormData(p => ({ ...p, speciality_id_selected: id, speciality_name: found ? found.name : p.speciality_name }));
-                // FIX: refresh the Code field to the NEWLY picked
                 // speciality's actual code — otherwise the old
                 // speciality's code stayed in the field and would get
                 // pushed onto the new speciality on save, silently

@@ -15,7 +15,6 @@ function ManageAcademics() {
   const location = useLocation();
   const lbl = (fr, en) => (lang === 'fr' ? fr : en);
 
-  // FIX (items #12 & #13): other pages (Pension Configuration, Update
   // Student/Course/Teacher) now send the user here to fix a
   // speciality/level name or code instead of editing it in place. They
   // pass which one via navigation state so we can highlight it and
@@ -41,7 +40,6 @@ function ManageAcademics() {
     setTimeout(() => setMessage({ text: '', type: '' }), 4000);
   };
 
-  // FIX (item #0.1 — bilingual error messages): the backend now returns
   // structured counts ({ students, courses, fees }) instead of a
   // ready-made French sentence, so the actual message can be built in
   // whichever language the app is currently in.

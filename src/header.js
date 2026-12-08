@@ -12,7 +12,6 @@ function Header({ onYearChange, currentYear }) {
   // Academic, who both work with students/teachers/courses directly.
   const userRole = localStorage.getItem('userRole') || 'ADMIN';
   const showSearch = userRole !== 'FEES';
-  // FIX (item #1): adding, renaming and deleting academic years is an
   // Admin-only action. Every role can still SELECT a year to work in.
   const isAdmin = userRole === 'ADMIN';
   const [academicYears, setAcademicYears]   = useState([]);
@@ -29,7 +28,6 @@ function Header({ onYearChange, currentYear }) {
   const searchTimeoutRef  = useRef(null);
   const searchResultsRef  = useRef(null);
   const navigate = useNavigate();
-  // FIX (item #0 — "years show at login, then disappear later"): the
   // real bug was that fetchAcademicYears was recreated every time
   // selectedYear/onYearChange/currentYear changed, and that recreation
   // itself was the useEffect's only dependency — so ANY parent
@@ -60,7 +58,6 @@ function Header({ onYearChange, currentYear }) {
       const data = await res.json();
       if (data.success) {
         setAcademicYears(data.years);
-        // FIX (item #13, take 2): switched from localStorage to
         // sessionStorage. localStorage survives fully closing and
         // reopening the app, so a year picked in an earlier session
         // kept silently overriding "default to the greatest year"
@@ -72,7 +69,6 @@ function Header({ onYearChange, currentYear }) {
         const savedYear = sessionStorage.getItem('selectedAcademicYear');
         let yearToUse = '';
         if (savedYear && data.years.some(y => y.name === savedYear)) yearToUse = savedYear;
-        // FIX (item #6): default to the GREATEST/latest year (e.g.
         // 2026-2027 over 2025-2026) whenever nothing is already saved
         // — the school is always moving forward, so the newest year
         // should be what opens by default, not whatever
@@ -89,11 +85,9 @@ function Header({ onYearChange, currentYear }) {
         }
         if (!yearToUse && data.current_year) yearToUse = data.current_year;
         if (!yearToUse && currentYearRef.current) yearToUse = currentYearRef.current;
-        // FIX: read/compare against selectedYear via its setter's
         // functional form instead of closing over the outer variable —
         // this is what let selectedYear be dropped from the dependency
         // array below without going stale.
-        // FIX (item #5 — data from different years mixed together): the
         // default year (greatest) was shown in the header but never
         // saved, so every page opened afterwards found nothing in
         // sessionStorage, called the API with NO year filter, and
@@ -111,7 +105,6 @@ function Header({ onYearChange, currentYear }) {
       }
     } catch (e) { console.error(e); }
     finally { setLoading(false); }
-    // FIX: stable — no longer recreated on every render, so the
     // mount-only effect below actually only runs once.
   }, []);
 

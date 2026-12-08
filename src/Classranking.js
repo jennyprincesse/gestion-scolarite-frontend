@@ -7,7 +7,6 @@ import './Classranking.css';
 function ClassRanking() {
   const { t, lang } = useLanguage();
   const navigate = useNavigate();
-  // FIX (item #14 — slow printing): the browser has to decode the logo
   // image the first time it's needed. If that first time is the moment
   // window.print() is called, the print dialog visibly stalls waiting
   // on it. Preloading it once, as soon as the page mounts, means it's
@@ -93,10 +92,8 @@ function ClassRanking() {
 
   useEffect(() => { fetchRanking(); }, [fetchRanking]);
 
-  // FIX (item #12): plain rank numbers instead of medal icons.
   const getRankBadge = (rank) => `${rank}`;
 
-  // FIX (item #12 — print file name): browsers use document.title as the
   // default "Save as" file name when printing to PDF. Set it to the
   // right language right before printing, then restore it afterward so
   // the rest of the app / browser tab isn't affected.

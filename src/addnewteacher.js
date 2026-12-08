@@ -87,7 +87,6 @@ function AddTeachers() {
     }
   }, [currentAcademicYear]);
 
-  // FIX: was '/api/Courses/levels-dropdown/' — a Courses-only endpoint,
   // inconsistent with Student/Teacher/Grade/Fee. Now uses the shared
   // master endpoint like every other module.
   const fetchLevels = useCallback(async () => {
@@ -112,7 +111,6 @@ function AddTeachers() {
     }
   }, []);
 
-  // FIX: was '/api/Courses/specialities-dropdown/' — same issue as levels above.
   const fetchSpecialities = useCallback(async () => {
     try {
       const response = await fetch('http://localhost:8000/api/Register/master/specialities/');
@@ -287,7 +285,6 @@ function AddTeachers() {
       return;
     }
 
-    // FIX (#1): a speciality code is now required here too, exactly like
     // addnewcourse.js / addnewstudent.js — without it, this speciality
     // would end up with a blank code, breaking matricule generation for
     // any student registered under it later.
@@ -399,7 +396,6 @@ function AddTeachers() {
       return;
     }
 
-    // FIX: assigning a course used to be entirely optional — a teacher
     // could be created with no course at all. Now it's mandatory: either
     // an existing course must be selected, or "create new course" must be
     // filled in. (Courses themselves can still be created without a
