@@ -1,70 +1,119 @@
-# Getting Started with Create React App
+# Gestion de Scolarité — Frontend (React)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Interface web pour un système de gestion de scolarité d'un établissement d'enseignement supérieur : étudiants, cours, enseignants, notes, frais de scolarité et relevés de notes.
 
-## Available Scripts
+Cette interface consomme l'API du backend Django et propose une expérience bilingue (français / anglais) avec des accès organisés par rôles (Administrateur, Frais, Académique).
 
-In the project directory, you can run:
+## Fonctionnalités
 
-### `npm start`
+Étudiants
+- Liste de tous les étudiants, par niveau et par filière
+- Fiche étudiant : consultation, modification, suppression
+- Classement de classe et résumé des résultats
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Cours
+- Liste de tous les cours, par niveau et par filière
+- Création, modification et suppression d'un cours
+- Fiche de cours imprimable
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Enseignants
+- Liste des enseignants, création, modification, suppression
+- Affichage des cours assignés
 
-### `npm test`
+Notes
+- Saisie et modification des notes (contrôle continu + examen)
+- Relevé de notes individuel et impression en lot
+- Moyenne pondérée : 30 % contrôle continu + 70 % examen
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Frais de scolarité
+- Inscription d'un nouvel étudiant
+- Configuration du montant de pension
+- Enregistrement des paiements et reçu imprimable
+- Tableau de bord des impayés
 
-### `npm run build`
+Administration
+- Gestion des filières et des niveaux
+- Journal des notifications
+- Années académiques
+- Recherche globale (étudiants, enseignants, cours)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Technologies utilisées
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- React.js
+- JavaScript (JSX)
+- React Router
+- react-icons
+- CSS
+- fetch pour les appels API
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Architecture
 
-### `npm run eject`
+Le frontend React appelle l'API Django avec fetch.
+L'année académique choisie dans l'en-tête filtre les données de toute l'application.
+Les routes sont protégées par rôle avec un composant RequireRole.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Structure du projet
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+gestion-scolarite-frontend/
+- package.json
+- public/
+  - index.html
+- src/
+  - App.js
+  - LanguageContext.js
+  - header.js
+  - sidebar.js
+  - Students.js
+  - allstudents.js
+  - studentbylevel.js
+  - Courses.js
+  - allcourse.js
+  - addnewcourse.js
+  - Teachers.js
+  - allteachers.js
+  - addnewteacher.js
+  - Grades.js
+  - allgrades.js
+  - transcript.js
+  - Fees.js
+  - RegisterStudent.js
+  - PensionConfig.js
+  - Notifications.js
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Installation
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Prérequis
+- Node.js 18+
+- npm
+- Le backend doit être lancé sur http://localhost:8000
 
-## Learn More
+1. Cloner le dépôt
+   git clone https://github.com/jennyprincesse/gestion-scolarite-frontend.git
+   cd gestion-scolarite-frontend
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+2. Installer les dépendances
+   npm install
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+3. Lancer l'application
+   npm start
 
-### Code Splitting
+L'application est accessible sur http://localhost:3000
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Le frontend appelle http://localhost:8000/api/... Si vous déployez ailleurs, remplacez cette adresse dans le code.
 
-### Analyzing the Bundle Size
+## Rôles et accès
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- Administrateur : vue complète, notifications, gestion des filières et niveaux
+- Frais : module Frais (inscription, pensions, paiements, impayés, rapports)
+- Académique : étudiants, cours, enseignants, notes, classements
 
-### Making a Progressive Web App
+## Bilinguisme
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+- Langue par défaut : français ; l'anglais est disponible via le bouton de langue.
+- Tous les textes passent par LanguageContext.js (t('clé')) ou par un helper lbl('français', 'english').
+- Les notifications sont stockées sous forme de valeurs brutes ; la phrase finale est construite côté frontend, dans la langue choisie.
 
-### Advanced Configuration
+## Auteur
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Nom : Jenny Princesse Tsegui
+GitHub : https://github.com/jennyprincesse
